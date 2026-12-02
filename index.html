@@ -1,546 +1,82 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="CONGO SOUND PRO - Professional recording, mixing and mastering studio.">
-<title>CONGO SOUND PRO | International Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Congo Sound Pro — studio musical en ligne pour enregistrer, éditer, mixer et exporter vos créations.">
+<title>CONGO SOUND PRO — International Music Studio</title>
 <style>
-:root{--bg:#0b1120;--panel:#151f32;--panel2:#1d2a40;--gold:#e8b84b;--green:#20bd83;--text:#f3f5fa;--muted:#aab6c8;--border:#33445d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:25px 18px;text-align:center;background:linear-gradient(130deg,#101827,#243b55);border-bottom:2px solid var(--gold)}
-.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:var(--gold)}
-header p{letter-spacing:2px;font-size:12px;color:#d3dbea}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px;background:#111b2b;position:sticky;top:0;z-index:5}
-button,select,input{font:inherit}
-button{background:var(--gold);color:#171717;border:0;padding:11px 15px;border-radius:7px;font-weight:bold;cursor:pointer}
-button.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
-button.green{background:var(--green);color:#061b12}
-button.red{background:#d94d58;color:white}
-button:disabled{opacity:.4;cursor:not-allowed}
-main{max-width:1150px;margin:auto;padding:15px}
-section{background:var(--panel);padding:19px;margin:17px 0;border:1px solid var(--border);border-radius:12px}
-h2{font-size:18px;color:var(--gold);margin-top:0}
-h3{font-size:15px}
-p,.muted{color:var(--muted);line-height:1.5}
-input[type=text],input[type=email],select{background:#0b1423;color:white;border:1px solid var(--border);padding:11px;border-radius:7px;max-width:100%}
-input[type=range]{width:100%;accent-color:var(--gold)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{margin:3px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.panel{background:var(--panel2);padding:13px;border-radius:9px;border:1px solid var(--border)}
-.track{background:#101a2a;border:1px solid var(--border);padding:13px;margin:10px 0;border-radius:9px}
-.trackhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.track small{color:var(--muted)}
-.track label,.control label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
-.meter{height:5px;background:#26364d;border-radius:5px;overflow:hidden}
-.meter span{display:block;height:100%;width:0;background:var(--green)}
-.status{padding:10px;background:#0c1928;border-radius:7px;color:var(--green);margin:10px 0}
-.badge{font-size:11px;color:var(--gold);border:1px solid #806b36;padding:4px 7px;border-radius:20px}
-.price{font-size:24px;color:var(--gold);font-weight:bold}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-canvas{width:100%;height:75px;background:#0b1423;border-radius:7px}
-a{color:var(--gold)}
-@media(max-width:600px){.logo{font-size:23px}main{padding:9px}section{padding:13px}}
+:root{color-scheme:dark;--bg:#080d18;--surface:#101a2b;--surface2:#16243a;--surface3:#1d304b;--line:#2a3d58;--gold:#e9bd61;--gold2:#f6d991;--green:#35d39a;--red:#ff6676;--text:#f4f7fc;--muted:#a6b4c8;--blue:#6fa8ff;--radius:18px;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3452 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:11px;padding:11px 15px;font-weight:750;color:#101725;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:.18s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-dark{background:#1b2b42;border-color:var(--line);color:var(--text)}.btn-green{background:linear-gradient(135deg,#52e4b0,#24b982);color:#062116}.btn-red{background:#572532;border-color:#8e3949;color:#ffe9ed}.btn-blue{background:#1b365b;border-color:#345c8c;color:#eaf3ff}.btn-small{padding:8px 11px;font-size:12px}.wrap{max-width:1200px;margin:auto;padding:0 18px}.topbar{position:sticky;top:0;z-index:20;background:#080d18eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.topbar-inner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:1.4px}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),#9e6d22);color:#111;font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:700}.navlinks{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.navlinks a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:9px;font-size:13px}.navlinks a:hover{background:var(--surface2);color:white}.hero{padding:42px 0 26px}.hero-card{padding:30px;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(125deg,#172a43ee,#0e1727ee);box-shadow:var(--shadow);display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}.eyebrow{color:var(--gold);font-weight:850;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:10px 0 12px;letter-spacing:-1.8px}.hero p{color:var(--muted);max-width:620px;margin:0 0 18px}.hero-visual{min-height:160px;border-radius:20px;background:linear-gradient(145deg,#243d5d,#111c2e);display:grid;place-items:center;overflow:hidden;position:relative}.hero-visual:before,.hero-visual:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #e9bd6130;border-radius:50%}.hero-visual:after{width:170px;height:170px}.equalizer{height:90px;display:flex;align-items:center;gap:6px;z-index:1}.equalizer i{display:block;width:7px;border-radius:8px;background:linear-gradient(var(--gold2),#bd842d);height:var(--h)}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.section{margin:20px 0;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#121e30,#0e1726);box-shadow:0 10px 30px #0002}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.section h2{font-size:19px;margin:0 0 5px;letter-spacing:-.3px}.section-sub{margin:0;color:var(--muted);font-size:13px}.step{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.4px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.card h3{margin:0 0 8px;font-size:14px}.muted{color:var(--muted)}.tiny{font-size:11px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{max-width:100%}input[type=text],select{background:#0a1321;color:var(--text);border:1px solid var(--line);padding:11px 12px;border-radius:10px;min-width:0}input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}input[type=file]{width:100%;padding:10px;background:#0a1321;border:1px dashed #49617f;border-radius:10px;color:var(--muted)}label{font-size:12px;color:var(--muted);display:block;margin:9px 0 5px}.status{padding:12px 14px;background:#0b1d20;border:1px solid #1c5749;border-radius:11px;color:#8af0c9;margin:13px 0;font-size:13px}.status.warn{background:#211b10;border-color:#70562a;color:#f5d48d}.status.error{background:#28151c;border-color:#773343;color:#ffabb6}.studio-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.project-name{flex:1;min-width:180px}.time-display{font-variant-numeric:tabular-nums;font-weight:850;color:var(--gold);font-size:20px}.wavebox{background:#081321;border:1px solid #233a56;border-radius:13px;padding:8px;margin-top:12px}.wavebox canvas{display:block;width:100%;height:100px}.transport{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px}.track{border:1px solid var(--line);background:#0c1727;border-radius:13px;padding:14px;margin:10px 0}.track-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.track-name{font-weight:800;overflow-wrap:anywhere}.track-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.track-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.track canvas{width:100%;height:42px;display:block;margin-top:10px;background:#101f32;border-radius:7px}.range-value{color:var(--gold2);font-size:12px;font-weight:750}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.empty{padding:25px;text-align:center;border:1px dashed #3a506d;border-radius:12px;color:var(--muted)}.meter{height:8px;background:#263a53;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#28bd86,#d4d95d,#e7a34c)}.footer{padding:30px 0 42px;text-align:center;color:var(--muted);font-size:12px}.footer strong{color:var(--gold)}.hidden{display:none!important}.feature-note{border-left:3px solid var(--gold);padding:9px 12px;background:#1b2431;color:var(--muted);font-size:12px;border-radius:0 9px 9px 0}.file-label{display:block}.file-label span{display:block;margin-bottom:7px;font-size:12px;color:var(--muted)}.lang{min-width:58px}.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.checkline input{accent-color:var(--gold)}
+@media(max-width:760px){.hero-card{grid-template-columns:1fr;padding:22px}.hero-visual{min-height:120px}.navlinks a{display:none}.grid,.grid-3{grid-template-columns:1fr}.section{padding:16px;margin:13px 0}.wrap{padding:0 12px}.topbar-inner{min-height:60px}.brand{font-size:13px}.hero{padding-top:24px}.track-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.track-controls{grid-template-columns:1fr}.hero-actions button{flex:1}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">CONGO SOUND PRO</div>
-<p>RECORDING • MIXING • MASTERING</p>
-<div class="badge">INTERNATIONAL MUSIC STUDIO</div>
-<p>Création musicale depuis le Congo vers le monde.</p>
-</header>
-
-<nav>
-<button class="secondary" onclick="setLanguage('fr')">FR</button>
-<button class="secondary" onclick="setLanguage('en')">EN</button>
-<button class="secondary" onclick="document.getElementById('studio').scrollIntoView()">STUDIO</button>
-<button class="secondary" onclick="document.getElementById('plans').scrollIntoView()">ABONNEMENTS</button>
-</nav>
-
-<main>
-
-<section id="studio">
-<h2>01 — MON STUDIO</h2>
-<div class="row">
-<input id="projectName" type="text" value="Mon premier morceau" placeholder="Nom du projet">
-<button onclick="renameProject()">Renommer le projet</button>
-</div>
-<p>Projet audio local sur ton appareil.</p>
-<div class="status" id="status">Prêt. Autorise le microphone pour enregistrer.</div>
-<canvas id="waveform"></canvas>
+<div class="topbar"><div class="wrap topbar-inner"><div class="brand"><div class="brand-mark">♫</div><div>CONGO SOUND PRO<small>RECORDING • MIXING • MASTERING</small></div></div><div class="navlinks"><a href="#studio" data-i="navStudio">Studio</a><a href="#mixer" data-i="navMixer">Mixeur</a><a href="#export" data-i="navExport">Export</a><button class="btn-dark btn-small lang" id="langBtn" type="button">FR / EN</button></div></div></div>
+<header class="hero"><div class="wrap"><div class="hero-card"><div><div class="eyebrow" data-i="eyebrow">INTERNATIONAL MUSIC STUDIO</div><h1>Make your sound.<br><span style="color:var(--gold)">Share it with the world.</span></h1><p data-i="heroText">Un studio musical dans ton navigateur pour enregistrer ta voix, importer tes instrumentales, mixer tes pistes et exporter ton morceau.</p><div class="hero-actions"><button type="button" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})" data-i="openStudio">Ouvrir mon studio</button><button type="button" class="btn-dark" onclick="document.getElementById('mixer').scrollIntoView({behavior:'smooth'})" data-i="openMixer">Voir le mixeur</button></div></div><div class="hero-visual" aria-hidden="true"><div class="equalizer"><i style="--h:22px"></i><i style="--h:45px"></i><i style="--h:68px"></i><i style="--h:35px"></i><i style="--h:82px"></i><i style="--h:50px"></i><i style="--h:28px"></i><i style="--h:60px"></i><i style="--h:40px"></i><i style="--h:72px"></i><i style="--h:30px"></i><i style="--h:52px"></i></div></div></div></div></header>
+<main class="wrap">
+<section class="section" id="studio"><div class="section-head"><div><div class="step">01 — SESSION</div><h2 data-i="myStudio">Mon studio</h2><p class="section-sub" data-i="sessionSub">Crée une session et donne un nom à ton morceau.</p></div><span class="pill"><span class="dot"></span><span data-i="localSession">Session locale</span></span></div>
+<div class="studio-bar"><input class="project-name" id="projectName" type="text" value="Mon premier morceau" maxlength="80" aria-label="Nom du projet"><button class="btn-dark" type="button" id="renameBtn" data-i="rename">Renommer</button><span class="time-display" id="clock">00:00</span></div>
+<div class="status" id="status" role="status" aria-live="polite" data-i="ready">Prêt. Autorise le microphone pour commencer.</div>
+<div class="wavebox"><canvas id="liveWave" width="1000" height="130" aria-label="Visualisation audio"></canvas></div>
+<div class="transport"><div class="row"><button class="btn-green" id="recordBtn" type="button">● <span data-i="record">Enregistrer</span></button><button class="btn-red" id="stopRecordBtn" type="button" disabled>■ <span data-i="stop">Arrêter</span></button></div><span class="muted tiny" data-i="recordHint">Microphone requis • connexion HTTPS</span></div>
 </section>
-
-<section>
-<h2>02 — ENREGISTREMENT VOCAL</h2>
-<div class="row">
-<button class="green" id="recordBtn" onclick="startRecording()">● ENREGISTRER</button>
-<button class="red" onclick="stopRecording()">■ ARRÊTER</button>
-</div>
-<p>Enregistre ta voix avec le microphone de ton téléphone ou de ton ordinateur.</p>
-<p class="muted">Autorise l'accès au microphone. L'enregistrement nécessite une connexion sécurisée HTTPS.</p>
-</section>
-
-<section>
-<h2>03 — IMPORTER DES AUDIOS</h2>
-<input type="file" id="audioFiles" accept="audio/*" multiple>
-<p>Importe tes instrumentales, voix, chœurs et autres pistes audio.</p>
-<p id="fileInfo" class="muted">Aucun fichier importé.</p>
-</section>
-
-<section>
-<h2>04 — LECTURE DU STUDIO</h2>
-<div class="row">
-<button class="green" onclick="playAll()">▶ LECTURE</button>
-<button class="secondary" onclick="pauseAll()">Ⅱ PAUSE</button>
-<button class="red" onclick="stopAll()">■ ARRÊTER</button>
-</div>
-<p>Écoute toutes les pistes ensemble.</p>
-</section>
-
-<section>
-<h2>05 — TABLE DE MIXAGE MULTIPISTE</h2>
-<p>Contrôle chaque piste indépendamment.</p>
-<div id="tracks">
-<p class="muted">Aucune piste importée pour le moment.</p>
-</div>
-</section>
-
-<section>
-<h2>06 — EFFETS AUDIO</h2>
-<div class="grid">
-<div class="panel control">
-<h3>Égaliseur — LOW</h3>
-<label>Basses</label>
-<input type="range" min="-15" max="15" value="0" id="low">
-<span id="lowVal">0 dB</span>
-</div>
-<div class="panel control">
-<h3>Égaliseur — MID</h3>
-<label>Médiums</label>
-<input type="range" min="-15" max="15" value="0" id="mid">
-<span id="midVal">0 dB</span>
-</div>
-<div class="panel control">
-<h3>Égaliseur — HIGH</h3>
-<label>Aigus</label>
-<input type="range" min="-15" max="15" value="0" id="high">
-<span id="highVal">0 dB</span>
-</div>
-<div class="panel control">
-<h3>Réverbération</h3>
-<label>Intensité</label>
-<input type="range" min="0" max="100" value="15" id="reverb">
-<span id="reverbVal">15 %</span>
-</div>
-<div class="panel control">
-<h3>Delay — ÉCHO</h3>
-<label>Intensité</label>
-<input type="range" min="0" max="80" value="0" id="delay">
-<span id="delayVal">0 %</span>
-</div>
-</div>
-<p>Les effets sont appliqués au mix général.</p>
-</section>
-
-<section>
-<h2>07 — CORRECTION VOCALE ET AUTOTUNE</h2>
-<div class="grid">
-<div class="panel">
-<h3>Correction de justesse</h3>
-<label>Gamme musicale</label>
-<select id="scale">
-<option>Chromatique</option>
-<option>Do majeur (C Major)</option>
-<option>Sol majeur (G Major)</option>
-<option>Ré majeur (D Major)</option>
-<option>La mineur (A Minor)</option>
-<option>Mi mineur (E Minor)</option>
-</select>
-<label>Vitesse de correction</label>
-<input type="range" min="0" max="100" value="50" id="tuneSpeed">
-<p class="muted">Préparation du module Auto-Tune. Un moteur spécialisé sera nécessaire pour effectuer une véritable correction automatique en temps réel.</p>
-<span class="badge">INTÉGRATION À EFFECTUER</span>
-</div>
-<div class="panel">
-<h3>Traitement vocal</h3>
-<label>Présence vocale</label>
-<input type="range" min="0" max="100" value="50">
-<label>Réduction du bruit</label>
-<input type="range" min="0" max="100" value="20">
-<label>Profondeur</label>
-<input type="range" min="0" max="100" value="30">
-</div>
-</div>
-</section>
-
-<section>
-<h2>08 — MASTERING PROFESSIONNEL</h2>
-<div class="grid">
-<div class="panel">
-<h3>Volume général</h3>
-<input type="range" min="0" max="150" value="85" id="master">
-<span id="masterVal">85 %</span>
-</div>
-<div class="panel">
-<h3>Compression finale</h3>
-<input type="range" min="0" max="100" value="30" id="compression">
-<span id="compressionVal">30 %</span>
-</div>
-<div class="panel">
-<h3>Limiteur de sécurité</h3>
-<input type="range" min="0" max="100" value="80" id="limiter">
-<span id="limiterVal">80 %</span>
-</div>
-</div>
-<p>Prépare ton morceau pour les plateformes de diffusion. Vérifie toujours le niveau sonore, les crêtes et la qualité du rendu final.</p>
-</section>
-
-<section>
-<h2>09 — EXPORTER LE MIX FINAL</h2>
-<div class="row">
-<button class="green" onclick="exportWav()">⬇ EXPORTER LE MIX WAV</button>
-</div>
-<p id="exportStatus">Exporte ton morceau au format WAV 16 bits.</p>
-<p class="muted">L'export se fait à partir des pistes importées et des réglages disponibles dans ce studio.</p>
-</section>
-
-<section>
-<h2>10 — SAUVEGARDE DU PROJET</h2>
-<div class="row">
-<button onclick="saveProject()">SAUVEGARDER LE PROJET</button>
-<button class="secondary" onclick="loadProject()">CHARGER LA SAUVEGARDE</button>
-</div>
-<p>Les pistes et réglages sont sauvegardés localement dans le navigateur.</p>
-<p class="muted">Conserve également tes fichiers audio originaux sur ton appareil.</p>
-</section>
-
-<section id="plans">
-<h2>11 — SERVICES ET ABONNEMENTS</h2>
-<p>Choisis une formule selon tes besoins de production musicale.</p>
-<div class="grid">
-<div class="panel">
-<h3>FREE</h3>
-<div class="price">Gratuit</div>
-<p>Découverte du studio, enregistrement et outils de base.</p>
-<button class="secondary" onclick="choosePlan('Free')">Choisir</button>
-</div>
-<div class="panel">
-<h3>BASIC</h3>
-<div class="price">À définir</div>
-<p>Fonctions avancées de mixage et sauvegarde.</p>
-<button onclick="choosePlan('Basic')">Choisir</button>
-</div>
-<div class="panel">
-<h3>PREMIUM</h3>
-<div class="price">À définir</div>
-<p>Traitement vocal avancé et mastering.</p>
-<button onclick="choosePlan('Premium')">Choisir</button>
-</div>
-<div class="panel">
-<h3>PROFESSIONAL</h3>
-<div class="price">À définir</div>
-<p>Services professionnels et outils de production avancés.</p>
-<button onclick="choosePlan('Professional')">Choisir</button>
-</div>
-</div>
-<div class="status" id="planStatus">Formule actuelle : Free</div>
-</section>
-
-<section>
-<h2>12 — PAIEMENTS INTERNATIONAUX</h2>
-<p>Nous prévoyons les moyens de paiement suivants :</p>
-<div class="grid">
-<div class="panel">
-<h3>MTN MOBILE MONEY</h3>
-<p>Congo-Brazzaville</p>
-<span class="badge">À INTÉGRER</span>
-</div>
-<div class="panel">
-<h3>ORANGE MONEY</h3>
-<p>RDC et autres pays compatibles</p>
-<span class="badge">À INTÉGRER</span>
-</div>
-<div class="panel">
-<h3>VISA</h3>
-<p>Cartes bancaires et virtuelles compatibles</p>
-<span class="badge">À INTÉGRER</span>
-</div>
-<div class="panel">
-<h3>MASTERCARD</h3>
-<p>Cartes compatibles avec le prestataire choisi</p>
-<span class="badge">À INTÉGRER</span>
-</div>
-</div>
-<p>Les transactions seront activées après connexion à un prestataire de paiement agréé et configuration sécurisée des comptes marchands. Aucune donnée bancaire ne doit être enregistrée directement dans cette page.</p>
-</section>
-
-<section>
-<h2>13 — À PROPOS DE CONGO SOUND PRO</h2>
-<p><strong>CONGO SOUND PRO</strong> est une plateforme de création musicale née au Congo et destinée aux artistes, producteurs, chanteurs et ingénieurs du son du monde entier.</p>
-<p>Notre mission : rendre l'enregistrement, le mixage et le mastering accessibles aux créateurs de musique.</p>
-<p>Services : Recording • Mixing • Mastering • Music Production.</p>
-<p>Contact professionnel : <a href="mailto:contact@congosoundpro.com">contact@congosoundpro.com</a></p>
-<p class="muted">Adresse e-mail à configurer avant utilisation professionnelle.</p>
-</section>
-
+<section class="section"><div class="section-head"><div><div class="step">02 — AUDIO LIBRARY</div><h2 data-i="importTitle">Importer tes audios</h2><p class="section-sub" data-i="importSub">Ajoute une instrumentale, une voix, des chœurs ou des effets sonores.</p></div></div><label class="file-label"><span data-i="chooseAudio">Choisir un ou plusieurs fichiers audio</span><input type="file" id="audioFiles" accept="audio/*,.wav,.mp3,.m4a,.ogg,.aac,.flac" multiple></label><p class="muted tiny" id="fileInfo" data-i="noAudio">Aucun fichier importé.</p></section>
+<section class="section" id="mixer"><div class="section-head"><div><div class="step">03 — MULTITRACK MIXER</div><h2 data-i="mixerTitle">Table de mixage multipiste</h2><p class="section-sub" data-i="mixerSub">Règle le volume, le panoramique, le solo et le mute de chaque piste.</p></div><span class="pill" id="trackCount">0 piste</span></div><div class="row"><button class="btn-green" id="playBtn" type="button">▶ <span data-i="play">Lecture</span></button><button class="btn-dark" id="pauseBtn" type="button">Ⅱ <span data-i="pause">Pause</span></button><button class="btn-red" id="stopBtn" type="button">■ <span data-i="stop">Arrêter</span></button><button class="btn-dark" id="addSilenceBtn" type="button" data-i="addTrack">+ Ajouter une piste vide</button></div><div id="tracks" style="margin-top:12px"><div class="empty" data-i="emptyTracks">Tes pistes audio apparaîtront ici après importation ou enregistrement.</div></div></section>
+<section class="section"><div class="section-head"><div><div class="step">04 — SOUND PROCESSING</div><h2 data-i="effectsTitle">Effets et traitement audio</h2><p class="section-sub" data-i="effectsSub">Ces réglages s'appliquent au bus master pendant la lecture et au rendu WAV.</p></div></div><div class="grid grid-3">
+<div class="card"><h3>EQ — LOW</h3><label for="low" data-i="bass">Basses</label><input id="low" type="range" min="-15" max="15" value="0"><div class="range-value" id="lowVal">0 dB</div></div>
+<div class="card"><h3>EQ — MID</h3><label for="mid" data-i="mids">Médiums</label><input id="mid" type="range" min="-15" max="15" value="0"><div class="range-value" id="midVal">0 dB</div></div>
+<div class="card"><h3>EQ — HIGH</h3><label for="high" data-i="treble">Aigus</label><input id="high" type="range" min="-15" max="15" value="0"><div class="range-value" id="highVal">0 dB</div></div>
+<div class="card"><h3 data-i="reverb">Réverbération</h3><label for="reverb" data-i="amount">Intensité</label><input id="reverb" type="range" min="0" max="60" value="12"><div class="range-value" id="reverbVal">12 %</div></div>
+<div class="card"><h3>DELAY</h3><label for="delay" data-i="amount">Intensité</label><input id="delay" type="range" min="0" max="50" value="0"><div class="range-value" id="delayVal">0 %</div></div>
+<div class="card"><h3 data-i="masterVolume">Volume master</h3><label for="master" data-i="outputLevel">Niveau de sortie</label><input id="master" type="range" min="0" max="120" value="85"><div class="range-value" id="masterVal">85 %</div></div>
+<div class="card"><h3 data-i="compression">Compression</h3><label for="compression" data-i="intensity">Intensité</label><input id="compression" type="range" min="0" max="100" value="25"><div class="range-value" id="compressionVal">25 %</div></div>
+<div class="card"><h3 data-i="limiter">Limiteur</h3><label for="limiter" data-i="protection">Protection des crêtes</label><input id="limiter" type="range" min="0" max="100" value="75"><div class="range-value" id="limiterVal">75 %</div></div>
+</div><div class="row" style="margin-top:13px"><button class="btn-dark btn-small" id="resetFxBtn" type="button" data-i="resetFx">Réinitialiser les effets</button></div></section>
+<section class="section"><div class="section-head"><div><div class="step">05 — VOCAL TOOLS</div><h2 data-i="vocalTitle">Outils pour la voix</h2><p class="section-sub" data-i="vocalSub">Prépare ta voix et contrôle ton enregistrement.</p></div></div><div class="grid"><div class="card"><h3 data-i="micInput">Entrée microphone</h3><p class="muted tiny" data-i="micText">Le navigateur demande l'autorisation du micro au premier enregistrement.</p><div class="meter"><span id="inputMeter"></span></div><p class="tiny muted" id="micState" data-i="micIdle">Microphone non activé</p></div><div class="card"><h3 data-i="pitchTitle">Correction de justesse</h3><p class="muted tiny" data-i="pitchText">Le véritable Auto-Tune en temps réel nécessite un moteur de traitement vocal spécialisé. Cette version ne prétend pas effectuer cette correction.</p><span class="pill" data-i="notIntegrated">Moteur spécialisé à intégrer</span></div></div></section>
+<section class="section" id="export"><div class="section-head"><div><div class="step">06 — MASTER & EXPORT</div><h2 data-i="exportTitle">Exporter ton morceau</h2><p class="section-sub" data-i="exportSub">Le rendu prend en compte les pistes audibles, leur volume, leur panoramique et les effets master.</p></div></div><div class="row"><button class="btn-green" id="exportBtn" type="button">⬇ <span data-i="exportWav">Exporter le mix WAV</span></button><span class="pill">WAV • 16 bits • 44.1 kHz</span></div><p class="muted tiny" id="exportStatus" data-i="exportHint">Aucun export effectué.</p><div class="feature-note" data-i="exportNote">Conseil : utilise un casque et vérifie ton mix avant de publier. L'export peut demander de la mémoire pour les longs morceaux.</div></section>
+<section class="section"><div class="section-head"><div><div class="step">07 — PROJECT STORAGE</div><h2 data-i="saveTitle">Sauvegarde du projet</h2><p class="section-sub" data-i="saveSub">Enregistre tes pistes et réglages sur cet appareil pour reprendre plus tard dans le même navigateur.</p></div></div><div class="row"><button id="saveBtn" type="button" data-i="save">Sauvegarder le projet</button><button id="loadBtn" type="button" class="btn-dark" data-i="load">Charger la sauvegarde</button></div><p class="muted tiny" data-i="saveWarning">Important : cette sauvegarde est locale, pas dans le cloud. Ne vide pas les données du navigateur et conserve tes fichiers audio originaux.</p></section>
+<section class="section"><div class="section-head"><div><div class="step">08 — CONGO SOUND PRO</div><h2 data-i="platformTitle">Un studio né au Congo, ouvert au monde</h2><p class="section-sub" data-i="platformText">Un espace de création pour chanteurs, rappeurs, beatmakers et producteurs.</p></div></div><div class="grid grid-3"><div class="card"><h3>RECORDING</h3><p class="muted tiny" data-i="recordingDesc">Enregistrement et préparation des voix.</p></div><div class="card"><h3>MIXING</h3><p class="muted tiny" data-i="mixingDesc">Équilibre des pistes et traitement audio.</p></div><div class="card"><h3>MASTERING</h3><p class="muted tiny" data-i="masteringDesc">Préparation du mix final et export WAV.</p></div></div><p class="feature-note" data-i="futureNote">Les comptes artistes, paiements MTN Mobile Money, Orange Money, cartes bancaires, stockage cloud et abonnements seront activés après intégration de services sécurisés. Aucun paiement n'est collecté sur cette page.</p></section>
 </main>
-
-<footer>
-<strong>CONGO SOUND PRO © 2026</strong>
-<p>RECORDING • MIXING • MASTERING</p>
-<p>Made with ambition in Congo. For the world.</p>
-</footer>
-
+<footer class="footer"><div class="wrap"><strong>CONGO SOUND PRO © 2026</strong><br>RECORDING • MIXING • MASTERING<br><span data-i="footer">Made with ambition in Congo. For the world.</span></div></footer>
 <script>
-let audioCtx=null;
-let tracks=[];
-let sources=[];
-let recording=null;
-let mediaStream=null;
-let chunks=[];
-let isPlaying=false;
-let startTime=0;
-let pausedAt=0;
-let masterGain,lowFilter,midFilter,highFilter,compressor,limiter;
-let reverbGain,dryGain,delayNode,delayGain,feedbackGain;
-
+'use strict';
 const $=id=>document.getElementById(id);
-function status(msg){$('status').textContent=msg}
-function renameProject(){status("Projet renommé : "+$('projectName').value)}
-function setLanguage(lang){
-document.documentElement.lang=lang;
-status(lang==="en"?"Language selected: English. Some studio labels remain in French.":"Langue sélectionnée : Français.");
-}
-function initAudio(){
-if(audioCtx)return;
-audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-masterGain=audioCtx.createGain();
-lowFilter=audioCtx.createBiquadFilter();lowFilter.type="lowshelf";lowFilter.frequency.value=250;
-midFilter=audioCtx.createBiquadFilter();midFilter.type="peaking";midFilter.frequency.value=1200;midFilter.Q.value=1;
-highFilter=audioCtx.createBiquadFilter();highFilter.type="highshelf";highFilter.frequency.value=5000;
-dryGain=audioCtx.createGain();
-reverbGain=audioCtx.createGain();
-let convolver=audioCtx.createConvolver();
-let impulse=audioCtx.createBuffer(2,audioCtx.sampleRate*2,audioCtx.sampleRate);
-for(let c=0;c<2;c++){
-let d=impulse.getChannelData(c);
-for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
-}
-convolver.buffer=impulse;
-delayNode=audioCtx.createDelay(2);delayNode.delayTime.value=.28;
-delayGain=audioCtx.createGain();
-feedbackGain=audioCtx.createGain();
-compressor=audioCtx.createDynamicsCompressor();
-limiter=audioCtx.createDynamicsCompressor();
-limiter.threshold.value=-4;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.003;limiter.release.value=.1;
-masterGain.connect(lowFilter);
-lowFilter.connect(midFilter);
-midFilter.connect(highFilter);
-highFilter.connect(dryGain);
-dryGain.connect(compressor);
-highFilter.connect(convolver);
-convolver.connect(reverbGain);
-reverbGain.connect(compressor);
-highFilter.connect(delayNode);
-delayNode.connect(delayGain);
-delayGain.connect(compressor);
-delayGain.connect(feedbackGain);
-feedbackGain.connect(delayNode);
-compressor.connect(limiter);
-limiter.connect(masterGain);
-masterGain.connect(audioCtx.destination);
-updateEffects();
-}
-function updateEffects(){
-if(!audioCtx)return;
-lowFilter.gain.value=+$('low').value;
-midFilter.gain.value=+$('mid').value;
-highFilter.gain.value=+$('high').value;
-reverbGain.gain.value=+$('reverb').value/100;
-dryGain.gain.value=1;
-delayGain.gain.value=+$('delay').value/100*.4;
-feedbackGain.gain.value=.25;
-masterGain.gain.value=+$('master').value/100;
-compressor.threshold.value=-10-(+$('compression').value*.35);
-limiter.threshold.value=-1-(+$('limiter').value*.08);
-}
-['low','mid','high','reverb','delay','master','compression','limiter'].forEach(id=>{
-$(id).addEventListener('input',()=>{
-let v=$(id).value;
-$(id+'Val').textContent=(['low','mid','high'].includes(id)?v+' dB':v+' %');
-if(audioCtx)updateEffects();
-});
-});
-$('audioFiles').addEventListener('change',async e=>{
-initAudio();
-await audioCtx.resume();
-for(const file of e.target.files){
-try{
-let buffer=await audioCtx.decodeAudioData(await file.arrayBuffer());
-tracks.push({name:file.name,buffer,volume:1,pan:0,mute:false,solo:false});
-}catch(err){status("Impossible de lire : "+file.name)}
-}
-renderTracks();
-$('fileInfo').textContent=tracks.length+" piste(s) chargée(s).";
-status("Importation terminée.");
-});
-function renderTracks(){
-let box=$('tracks');box.innerHTML="";
-if(!tracks.length){box.innerHTML="<p class='muted'>Aucune piste importée pour le moment.</p>";return}
-tracks.forEach((t,i)=>{
-let el=document.createElement('div');el.className="track";
-el.innerHTML=`
-<div class="trackhead"><strong>${escapeHtml(t.name)}</strong><small>${t.buffer.duration.toFixed(2)} secondes</small></div>
-<div class="grid">
-<div><label>Volume : <span id="vol${i}">${Math.round(t.volume*100)}%</span></label><input type="range" min="0" max="150" value="${t.volume*100}" id="gain${i}"></div>
-<div><label>Panoramique : <span id="pan${i}">${t.pan}</span></label><input type="range" min="-100" max="100" value="${t.pan*100}" id="panning${i}"></div>
-</div>
-<div class="row">
-<button class="secondary" id="mute${i}">${t.mute?"MUET":"MUET"}</button>
-<button class="secondary" id="solo${i}">SOLO</button>
-<button class="red" id="delete${i}">SUPPRIMER</button>
-</div>`;
-box.appendChild(el);
-$('gain'+i).oninput=e=>{t.volume=e.target.value/100;$('vol'+i).textContent=e.target.value+"%";};
-$('panning'+i).oninput=e=>{t.pan=e.target.value/100;$('pan'+i).textContent=e.target.value;};
-$('mute'+i).onclick=()=>{t.mute=!t.mute;renderTracks()};
-$('solo'+i).onclick=()=>{t.solo=!t.solo;renderTracks()};
-$('delete'+i).onclick=()=>{stopAll();tracks.splice(i,1);renderTracks()};
-});
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function startRecording(){
-try{
-initAudio();await audioCtx.resume();
-mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
-chunks=[];
-recording=new MediaRecorder(mediaStream);
-recording.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-recording.onstop=async()=>{
-let blob=new Blob(chunks,{type:recording.mimeType||'audio/webm'});
-let buffer=await audioCtx.decodeAudioData(await blob.arrayBuffer());
-tracks.push({name:"Enregistrement vocal "+(tracks.length+1),buffer,volume:1,pan:0,mute:false,solo:false});
-renderTracks();$('fileInfo').textContent=tracks.length+" piste(s) chargée(s).";
-mediaStream.getTracks().forEach(t=>t.stop());
-status("Enregistrement terminé et ajouté au studio.");
-};
-recording.start();$('recordBtn').disabled=true;status("Enregistrement en cours...");
-}catch(e){status("Microphone indisponible. Vérifie les autorisations et HTTPS.");}
-}
-function stopRecording(){
-if(recording&&recording.state!=="inactive"){recording.stop();$('recordBtn').disabled=false}
-}
-function playAll(){
-if(!tracks.length){status("Importe d'abord une piste audio.");return}
-initAudio();audioCtx.resume();stopSources();
-let now=audioCtx.currentTime;
-let anySolo=tracks.some(t=>t.solo);
-tracks.forEach(t=>{
-if(t.mute||(anySolo&&!t.solo))return;
-let src=audioCtx.createBufferSource(),gain=audioCtx.createGain(),pan=audioCtx.createStereoPanner();
-src.buffer=t.buffer;gain.gain.value=t.volume;pan.pan.value=t.pan;
-src.connect(gain);gain.connect(pan);pan.connect(masterGain);
-src.start(now,Math.min(pausedAt,t.buffer.duration));
-sources.push(src);
-});
-startTime=now-pausedAt;isPlaying=true;status("Lecture en cours.");
-}
-function stopSources(){sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[]}
-function pauseAll(){
-if(!isPlaying)return;
-pausedAt=audioCtx.currentTime-startTime;stopSources();isPlaying=false;status("Lecture en pause.");
-}
-function stopAll(){stopSources();isPlaying=false;pausedAt=0;status("Lecture arrêtée.");}
-function encodeWav(buffer){
-let channels=buffer.numberOfChannels,length=buffer.length;
-let bytes=44+length*channels*2;
-let ab=new ArrayBuffer(bytes),v=new DataView(ab),pos=0;
-function str(s){for(let i=0;i<s.length;i++)v.setUint8(pos++,s.charCodeAt(i))}
-str("RIFF");v.setUint32(pos,bytes-8,true);pos+=4;str("WAVE");str("fmt ");v.setUint32(pos,16,true);pos+=4;v.setUint16(pos,1,true);pos+=2;v.setUint16(pos,channels,true);pos+=2;v.setUint32(pos,buffer.sampleRate,true);pos+=4;v.setUint32(pos,buffer.sampleRate*channels*2,true);pos+=4;v.setUint16(pos,channels*2,true);pos+=2;v.setUint16(pos,16,true);pos+=2;str("data");v.setUint32(pos,bytes-44,true);pos+=4;
-let data=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));
-for(let i=0;i<length;i++)for(let c=0;c<channels;c++){let s=Math.max(-1,Math.min(1,data[c][i]));v.setInt16(pos,s<0?s*32768:s*32767,true);pos+=2}
-return new Blob([ab],{type:"audio/wav"});
-}
-async function exportWav(){
-if(!tracks.length){$('exportStatus').textContent="Aucune piste à exporter.";return}
-$('exportStatus').textContent="Rendu du fichier WAV en cours...";
-try{
-let rate=44100;
-let duration=Math.max(...tracks.map(t=>t.buffer.duration));
-let offline=new OfflineAudioContext(2,Math.ceil(duration*rate),rate);
-let master=offline.createGain();master.gain.value=+$('master').value/100;
-let lo=offline.createBiquadFilter();lo.type="lowshelf";lo.frequency.value=250;lo.gain.value=+$('low').value;
-let mi=offline.createBiquadFilter();mi.type="peaking";mi.frequency.value=1200;mi.Q.value=1;mi.gain.value=+$('mid').value;
-let hi=offline.createBiquadFilter();hi.type="highshelf";hi.frequency.value=5000;hi.gain.value=+$('high').value;
-let comp=offline.createDynamicsCompressor();comp.threshold.value=-10-(+$('compression').value*.35);comp.ratio.value=4;
-let lim=offline.createDynamicsCompressor();lim.threshold.value=-1;lim.ratio.value=20;lim.knee.value=0;
-lo.connect(mi);mi.connect(hi);hi.connect(comp);comp.connect(lim);lim.connect(master);master.connect(offline.destination);
-let anySolo=tracks.some(t=>t.solo);
-tracks.forEach(t=>{
-if(t.mute||(anySolo&&!t.solo))return;
-let src=offline.createBufferSource(),gain=offline.createGain(),pan=offline.createStereoPanner();
-src.buffer=t.buffer;gain.gain.value=t.volume;pan.pan.value=t.pan;
-src.connect(gain);gain.connect(pan);pan.connect(lo);src.start(0);
-});
-let rendered=await offline.startRendering();
-let blob=encodeWav(rendered),url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download=($('projectName').value||"congo-sound-pro").replace(/[^a-z0-9_-]/gi,"_")+".wav";a.click();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-$('exportStatus').textContent="Export WAV terminé.";
-}catch(e){$('exportStatus').textContent="Erreur lors de l'export : "+e.message}
-}
-function openDB(){
-return new Promise((resolve,reject)=>{
-let req=indexedDB.open("CongoSoundProDB",1);
-req.onupgradeneeded=()=>req.result.createObjectStore("projects");
-req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-});
-}
-async function saveProject(){
-try{
-let db=await openDB(),saved=[];
-for(let t of tracks){
-let blob=encodeWav(t.buffer);
-saved.push({name:t.name,blob,volume:t.volume,pan:t.pan,mute:t.mute,solo:t.solo});
-}
-let settings={projectName:$('projectName').value,tracks:saved,controls:{}};
-['low','mid','high','reverb','delay','master','compression','limiter'].forEach(id=>settings.controls[id]=$(id).value);
-await new Promise((resolve,reject)=>{
-let tx=db.transaction("projects","readwrite");
-tx.objectStore("projects").put(settings,"current");
-tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-});
-db.close();status("Projet sauvegardé sur cet appareil.");
-}catch(e){status("Sauvegarde impossible : "+e.message)}
-}
-async function loadProject(){
-try{
-let db=await openDB();
-let data=await new Promise((resolve,reject)=>{
-let req=db.transaction("projects").objectStore("projects").get("current");
-req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-});
-if(!data){status("Aucune sauvegarde trouvée.");db.close();return}
-initAudio();tracks=[];
-for(let t of data.tracks){
-let buffer=await audioCtx.decodeAudioData(await t.blob.arrayBuffer());
-tracks.push({...t,buffer});
-}
-$('projectName').value=data.projectName;
-Object.entries(data.controls).forEach(([id,value])=>{$(id).value=value;$(id).dispatchEvent(new Event("input"))});
-renderTracks();db.close();status("Projet chargé avec succès.");
-}catch(e){status("Erreur de chargement : "+e.message)}
-}
-function choosePlan(name){
-$('planStatus').textContent="Formule sélectionnée : "+name+". Les abonnements payants seront activés après configuration du paiement.";
-}
+const state={ctx:null,tracks:[],sources:[],recording:null,stream:null,chunks:[],playing:false,pausedAt:0,startAt:0,raf:0,lang:'fr',master:null,analyser:null,mediaSource:null};
+const translations={
+fr:{navStudio:'Studio',navMixer:'Mixeur',navExport:'Export',eyebrow:'STUDIO MUSICAL INTERNATIONAL',heroText:'Un studio musical dans ton navigateur pour enregistrer ta voix, importer tes instrumentales, mixer tes pistes et exporter ton morceau.',openStudio:'Ouvrir mon studio',openMixer:'Voir le mixeur',myStudio:'Mon studio',sessionSub:'Crée une session et donne un nom à ton morceau.',localSession:'Session locale',rename:'Renommer',ready:'Prêt. Autorise le microphone pour commencer.',record:'Enregistrer',stop:'Arrêter',recordHint:'Microphone requis • connexion HTTPS',importTitle:'Importer tes audios',importSub:'Ajoute une instrumentale, une voix, des chœurs ou des effets sonores.',chooseAudio:'Choisir un ou plusieurs fichiers audio',noAudio:'Aucun fichier importé.',mixerTitle:'Table de mixage multipiste',mixerSub:'Règle le volume, le panoramique, le solo et le mute de chaque piste.',play:'Lecture',pause:'Pause',addTrack:'+ Ajouter une piste vide',emptyTracks:'Tes pistes audio apparaîtront ici après importation ou enregistrement.',effectsTitle:'Effets et traitement audio',effectsSub:"Ces réglages s'appliquent au bus master pendant la lecture et au rendu WAV.",bass:'Basses',mids:'Médiums',treble:'Aigus',reverb:'Réverbération',amount:'Intensité',masterVolume:'Volume master',outputLevel:'Niveau de sortie',compression:'Compression',intensity:'Intensité',limiter:'Limiteur',protection:'Protection des crêtes',resetFx:'Réinitialiser les effets',vocalTitle:'Outils pour la voix',vocalSub:'Prépare ta voix et contrôle ton enregistrement.',micInput:'Entrée microphone',micText:'Le navigateur demande l’autorisation du micro au premier enregistrement.',micIdle:'Microphone non activé',pitchTitle:'Correction de justesse',pitchText:'Le véritable Auto-Tune en temps réel nécessite un moteur de traitement vocal spécialisé. Cette version ne prétend pas effectuer cette correction.',notIntegrated:'Moteur spécialisé à intégrer',exportTitle:'Exporter ton morceau',exportSub:'Le rendu prend en compte les pistes audibles, leur volume, leur panoramique et les effets master.',exportWav:'Exporter le mix WAV',exportHint:'Aucun export effectué.',exportNote:'Conseil : utilise un casque et vérifie ton mix avant de publier. L’export peut demander de la mémoire pour les longs morceaux.',saveTitle:'Sauvegarde du projet',saveSub:'Enregistre tes pistes et réglages sur cet appareil pour reprendre plus tard dans le même navigateur.',save:'Sauvegarder le projet',load:'Charger la sauvegarde',saveWarning:'Important : cette sauvegarde est locale, pas dans le cloud. Ne vide pas les données du navigateur et conserve tes fichiers audio originaux.',platformTitle:'Un studio né au Congo, ouvert au monde',platformText:'Un espace de création pour chanteurs, rappeurs, beatmakers et producteurs.',recordingDesc:'Enregistrement et préparation des voix.',mixingDesc:'Équilibre des pistes et traitement audio.',masteringDesc:'Préparation du mix final et export WAV.',futureNote:'Les comptes artistes, paiements MTN Mobile Money, Orange Money, cartes bancaires, stockage cloud et abonnements seront activés après intégration de services sécurisés. Aucun paiement n’est collecté sur cette page.',footer:'Made with ambition in Congo. For the world.',mute:'Muet',solo:'Solo',delete:'Supprimer',volume:'Volume',pan:'Panoramique',empty:'Aucune piste audio pour le moment.',track:'piste',tracks:'pistes',imported:'fichier(s) chargé(s).',importDone:'Importation terminée.',micDenied:'Microphone indisponible. Vérifie les autorisations et utilise HTTPS.',recording:'Enregistrement en cours…',recorded:'Enregistrement terminé et ajouté au studio.',paused:'Lecture en pause.',stopped:'Lecture arrêtée.',playing:'Lecture en cours.',needTrack:'Importe ou enregistre d’abord une piste audio.',saved:'Projet sauvegardé sur cet appareil.',noSave:'Aucune sauvegarde trouvée sur cet appareil.',loaded:'Projet chargé avec succès.',saveError:'Sauvegarde impossible : ',loadError:'Erreur de chargement : ',exporting:'Rendu WAV en cours…',exported:'Export WAV terminé.',noExport:'Aucune piste à exporter.',exportError:'Erreur lors de l’export : ',trackAdded:'Piste vide ajoutée.',renamed:'Nom du projet mis à jour.',dbUnsupported:'La sauvegarde locale n’est pas disponible dans ce navigateur.'},
+en:{navStudio:'Studio',navMixer:'Mixer',navExport:'Export',eyebrow:'INTERNATIONAL MUSIC STUDIO',heroText:'A music studio in your browser to record vocals, import instrumentals, mix tracks and export your song.',openStudio:'Open my studio',openMixer:'Open mixer',myStudio:'My studio',sessionSub:'Create a session and name your track.',localSession:'Local session',rename:'Rename',ready:'Ready. Allow microphone access to begin.',record:'Record',stop:'Stop',recordHint:'Microphone required • HTTPS connection',importTitle:'Import audio',importSub:'Add an instrumental, vocals, backing vocals or sound effects.',chooseAudio:'Choose one or more audio files',noAudio:'No audio imported.',mixerTitle:'Multitrack mixer',mixerSub:'Adjust volume, pan, solo and mute for each track.',play:'Play',pause:'Pause',addTrack:'+ Add empty track',emptyTracks:'Your audio tracks will appear here after importing or recording.',effectsTitle:'Effects and audio processing',effectsSub:'These settings affect the master bus during playback and WAV rendering.',bass:'Bass',mids:'Mids',treble:'Treble',reverb:'Reverb',amount:'Amount',masterVolume:'Master volume',outputLevel:'Output level',compression:'Compression',intensity:'Intensity',limiter:'Limiter',protection:'Peak protection',resetFx:'Reset effects',vocalTitle:'Vocal tools',vocalSub:'Prepare your voice and monitor your recording.',micInput:'Microphone input',micText:'Your browser will ask for microphone permission when you record for the first time.',micIdle:'Microphone not active',pitchTitle:'Pitch correction',pitchText:'Real-time Auto-Tune requires a dedicated vocal-processing engine. This version does not claim to perform that correction.',notIntegrated:'Specialized engine required',exportTitle:'Export your song',exportSub:'The render includes audible tracks, their volume, pan and master effects.',exportWav:'Export WAV mix',exportHint:'No export yet.',exportNote:'Tip: use headphones and check your mix before publishing. Long exports may require significant memory.',saveTitle:'Save project',saveSub:'Save tracks and settings on this device and resume later in the same browser.',save:'Save project',load:'Load saved project',saveWarning:'Important: this is local storage, not cloud storage. Do not clear browser data and keep your original audio files.',platformTitle:'A studio born in Congo, open to the world',platformText:'A creative space for singers, rappers, beatmakers and producers.',recordingDesc:'Vocal recording and preparation.',mixingDesc:'Track balance and audio processing.',masteringDesc:'Final mix preparation and WAV export.',futureNote:'Artist accounts, MTN Mobile Money, Orange Money, bank card payments, cloud storage and subscriptions will be enabled after secure service integration. This page does not collect payments.',footer:'Made with ambition in Congo. For the world.',mute:'Mute',solo:'Solo',delete:'Delete',volume:'Volume',pan:'Pan',empty:'No audio tracks yet.',track:'track',tracks:'tracks',imported:'file(s) loaded.',importDone:'Import complete.',micDenied:'Microphone unavailable. Check permissions and use HTTPS.',recording:'Recording…',recorded:'Recording finished and added to the studio.',paused:'Playback paused.',stopped:'Playback stopped.',playing:'Playing.',needTrack:'Import or record an audio track first.',saved:'Project saved on this device.',noSave:'No saved project found on this device.',loaded:'Project loaded successfully.',saveError:'Unable to save: ',loadError:'Loading error: ',exporting:'Rendering WAV…',exported:'WAV export complete.',noExport:'No tracks to export.',exportError:'Export error: ',trackAdded:'Empty track added.',renamed:'Project name updated.',dbUnsupported:'Local project saving is not available in this browser.'}};
+function tr(k){return translations[state.lang][k]||translations.fr[k]||k}function setStatus(msg,type=''){const el=$('status');el.textContent=msg;el.className='status'+(type?' '+type:'')}
+function setLanguage(){state.lang=state.lang==='fr'?'en':'fr';document.documentElement.lang=state.lang;$('langBtn').textContent=state.lang==='fr'?'FR / EN':'EN / FR';document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(translations[state.lang][k])el.textContent=translations[state.lang][k]});renderTracks()}
+function initAudio(){if(state.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio API indisponible');const ctx=state.ctx=new C();const master=state.master=ctx.createGain();const low=ctx.createBiquadFilter();low.type='lowshelf';low.frequency.value=250;const mid=ctx.createBiquadFilter();mid.type='peaking';mid.frequency.value=1200;mid.Q.value=1;const high=ctx.createBiquadFilter();high.type='highshelf';high.frequency.value=5000;const comp=ctx.createDynamicsCompressor();const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.12;const dry=ctx.createGain(),wet=ctx.createGain(),conv=ctx.createConvolver(),delay=ctx.createDelay(2),delayWet=ctx.createGain(),feedback=ctx.createGain();const impulse=ctx.createBuffer(2,Math.floor(ctx.sampleRate*1.7),ctx.sampleRate);for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.7)}conv.buffer=impulse;delay.delayTime.value=.32;feedback.gain.value=.18;master.connect(low);low.connect(mid);mid.connect(high);high.connect(dry);dry.connect(comp);high.connect(conv);conv.connect(wet);wet.connect(comp);high.connect(delay);delay.connect(delayWet);delayWet.connect(comp);delayWet.connect(feedback);feedback.connect(delay);comp.connect(lim);lim.connect(ctx.destination);state.fx={low,mid,high,comp,lim,dry,wet,delay,delayWet,feedback};state.analyser=ctx.createAnalyser();state.analyser.fftSize=1024;master.connect(state.analyser);updateEffects()}
+function updateEffects(){if(!state.fx)return;const f=state.fx;f.low.gain.value=+$('low').value;f.mid.gain.value=+$('mid').value;f.high.gain.value=+$('high').value;f.wet.gain.value=+$('reverb').value/100;f.delayWet.gain.value=+$('delay').value/100*.38;f.feedback.gain.value=.18;f.comp.threshold.value=-8-(+$('compression').value*.32);f.comp.ratio.value=1+(+$('compression').value/100)*5;f.lim.threshold.value=-1-(+$('limiter').value*.07);state.master.gain.value=+$('master').value/100}
+['low','mid','high','reverb','delay','master','compression','limiter'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Val').textContent=['low','mid','high'].includes(id)?$(id).value+' dB':$(id).value+' %';updateEffects()}));$('resetFxBtn').onclick=()=>{const vals={low:0,mid:0,high:0,reverb:12,delay:0,master:85,compression:25,limiter:75};Object.entries(vals).forEach(([k,v])=>{$(k).value=v;$(k).dispatchEvent(new Event('input'))})};
+function drawLive(){const canvas=$('liveWave'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.fillStyle='#081321';c.fillRect(0,0,w,h);c.strokeStyle='#233a56';c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();if(state.analyser){const data=new Uint8Array(state.analyser.frequencyBinCount);state.analyser.getByteTimeDomainData(data);c.strokeStyle='#e9bd61';c.lineWidth=2;c.beginPath();for(let i=0;i<data.length;i++){const x=i/data.length*w,y=data[i]/255*h;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()}if(state.recording||state.playing)requestAnimationFrame(drawLive)}
+function stopSources(){state.sources.forEach(s=>{try{s.stop()}catch(e){}});state.sources=[]}
+function stopPlayback(reset=true){stopSources();state.playing=false;cancelAnimationFrame(state.raf);if(reset)state.pausedAt=0;setStatus(tr('stopped'))}
+function getDuration(){return Math.max(0,...state.tracks.map(t=>t.buffer?.duration||0))}
+function playAll(){if(!state.tracks.some(t=>t.buffer)){setStatus(tr('needTrack'),'warn');return}try{initAudio();state.ctx.resume();stopSources();const now=state.ctx.currentTime;const solo=state.tracks.some(t=>t.solo);state.tracks.forEach(t=>{if(!t.buffer||t.mute||(solo&&!t.solo))return;const src=state.ctx.createBufferSource(),gain=state.ctx.createGain(),pan=state.ctx.createStereoPanner();src.buffer=t.buffer;gain.gain.value=t.volume;pan.pan.value=t.pan;src.connect(gain);gain.connect(pan);pan.connect(state.master);const offset=Math.min(state.pausedAt,t.buffer.duration);if(offset<t.buffer.duration){src.start(now,offset);state.sources.push(src)}});state.startAt=now-state.pausedAt;state.playing=true;setStatus(tr('playing'));drawLive();updateClock()}catch(e){setStatus(e.message,'error')}}
+function pauseAll(){if(!state.playing||!state.ctx)return;state.pausedAt=Math.max(0,state.ctx.currentTime-state.startAt);stopSources();state.playing=false;setStatus(tr('paused'))}
+function updateClock(){if(state.playing&&state.ctx){const t=Math.max(0,state.ctx.currentTime-state.startAt);$('clock').textContent=fmt(t);if(t>=getDuration()){stopPlayback(true);return}state.raf=requestAnimationFrame(updateClock)}else $('clock').textContent=fmt(state.pausedAt)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function safeName(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawTrackWave(canvas,buffer){const c=canvas.getContext('2d'),w=canvas.width=900,h=canvas.height=48;c.clearRect(0,0,w,h);c.strokeStyle='#e9bd61';c.lineWidth=1;const d=buffer.getChannelData(0),step=Math.max(1,Math.floor(d.length/w));c.beginPath();for(let x=0;x<w;x++){let max=0;for(let j=0;j<step&&x*step+j<d.length;j++)max=Math.max(max,Math.abs(d[x*step+j]));const y=h/2-max*h*.46;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()}
+function renderTracks(){const box=$('tracks');box.innerHTML='';const count=state.tracks.length;$('trackCount').textContent=count+' '+(count===1?tr('track'):tr('tracks'));if(!count){const d=document.createElement('div');d.className='empty';d.textContent=tr('empty');box.appendChild(d);return}state.tracks.forEach((t,i)=>{const el=document.createElement('div');el.className='track';el.innerHTML=`<div class="track-top"><span class="track-name">${safeName(t.name)}</span><span class="pill">${t.buffer?fmt(t.buffer.duration):'—'}</span></div>${t.buffer?'<canvas aria-label="Waveform"></canvas>':'<div class="muted tiny">Piste vide — importe un fichier pour l’utiliser.</div>'}<div class="track-controls"><div><label>${tr('volume')} <span class="range-value" id="volText${i}">${Math.round(t.volume*100)}%</span></label><input type="range" min="0" max="150" value="${Math.round(t.volume*100)}" id="gain${i}"></div><div><label>${tr('pan')} <span class="range-value" id="panText${i}">${Math.round(t.pan*100)}</span></label><input type="range" min="-100" max="100" value="${Math.round(t.pan*100)}" id="pan${i}"></div></div><div class="track-actions"><button type="button" class="btn-small ${t.mute?'btn-blue':'btn-dark'}" id="mute${i}">${tr('mute')}: ${t.mute?'ON':'OFF'}</button><button type="button" class="btn-small ${t.solo?'btn-blue':'btn-dark'}" id="solo${i}">${tr('solo')}: ${t.solo?'ON':'OFF'}</button><button type="button" class="btn-small btn-red" id="delete${i}">${tr('delete')}</button></div>`;box.appendChild(el);if(t.buffer)drawTrackWave(el.querySelector('canvas'),t.buffer);$('gain'+i).oninput=e=>{t.volume=+e.target.value/100;$('volText'+i).textContent=e.target.value+'%'};$('pan'+i).oninput=e=>{t.pan=+e.target.value/100;$('panText'+i).textContent=e.target.value};$('mute'+i).onclick=()=>{t.mute=!t.mute;renderTracks();if(state.playing)playAll()};$('solo'+i).onclick=()=>{t.solo=!t.solo;renderTracks();if(state.playing)playAll()};$('delete'+i).onclick=()=>{stopPlayback();state.tracks.splice(i,1);renderTracks();$('fileInfo').textContent=state.tracks.filter(x=>x.buffer).length+' '+tr('imported')}})}
+function addTrack(name,buffer=null){state.tracks.push({name,buffer,volume:1,pan:0,mute:false,solo:false});renderTracks()}
+$('audioFiles').addEventListener('change',async e=>{try{initAudio();await state.ctx.resume();const files=[...e.target.files];let added=0;for(const file of files){try{const b=await state.ctx.decodeAudioData(await file.arrayBuffer());addTrack(file.name,b);added++}catch(err){setStatus('Format audio non pris en charge : '+file.name,'warn')}}$('fileInfo').textContent=added+' '+tr('imported');if(added)setStatus(tr('importDone'));}catch(err){setStatus(err.message,'error')}e.target.value=''});
+$('addSilenceBtn').onclick=()=>{addTrack('Nouvelle piste '+(state.tracks.length+1));setStatus(tr('trackAdded'))};
+async function startRecording(){if(state.recording)return;try{initAudio();await state.ctx.resume();if(!navigator.mediaDevices?.getUserMedia)throw Error('getUserMedia indisponible');state.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m));state.recording=new MediaRecorder(state.stream,mime?{mimeType:mime}:undefined);state.chunks=[];state.recording.ondataavailable=e=>{if(e.data.size)state.chunks.push(e.data)};state.recording.onstop=async()=>{try{const blob=new Blob(state.chunks,{type:state.recording.mimeType||'audio/webm'});const buffer=await state.ctx.decodeAudioData(await blob.arrayBuffer());addTrack('Voix enregistrée '+(state.tracks.length+1),buffer);$('fileInfo').textContent=state.tracks.filter(t=>t.buffer).length+' '+tr('imported');setStatus(tr('recorded'))}catch(e){setStatus('Impossible de traiter cet enregistrement : '+e.message,'error')}finally{state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;state.recording=null;$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;$('micState').textContent=tr('micIdle')}};state.recording.start(250);$('recordBtn').disabled=true;$('stopRecordBtn').disabled=false;$('micState').textContent='Microphone actif';setStatus(tr('recording'));drawLive()}catch(e){state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;state.recording=null;$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true;setStatus(tr('micDenied')+' '+e.message,'error')}}
+function stopRecording(){if(state.recording&&state.recording.state!=='inactive')state.recording.stop()}
+$('recordBtn').onclick=startRecording;$('stopRecordBtn').onclick=stopRecording;$('playBtn').onclick=playAll;$('pauseBtn').onclick=pauseAll;$('stopBtn').onclick=()=>stopPlayback();$('renameBtn').onclick=()=>{setStatus(tr('renamed'))};$('langBtn').onclick=setLanguage;
+function encodeWav(buffer){const channels=buffer.numberOfChannels,length=buffer.length,bytes=44+length*channels*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);let p=0;const str=s=>{for(let i=0;i<s.length;i++)v.setUint8(p++,s.charCodeAt(i))};str('RIFF');v.setUint32(p,bytes-8,true);p+=4;str('WAVE');str('fmt ');v.setUint32(p,16,true);p+=4;v.setUint16(p,1,true);p+=2;v.setUint16(p,channels,true);p+=2;v.setUint32(p,buffer.sampleRate,true);p+=4;v.setUint32(p,buffer.sampleRate*channels*2,true);p+=4;v.setUint16(p,channels*2,true);p+=2;v.setUint16(p,16,true);p+=2;str('data');v.setUint32(p,bytes-44,true);p+=4;const data=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));for(let i=0;i<length;i++)for(let c=0;c<channels;c++){const s=Math.max(-1,Math.min(1,data[c][i]));v.setInt16(p,s<0?s*32768:s*32767,true);p+=2}return new Blob([ab],{type:'audio/wav'})}
+async function exportWav(){const active=state.tracks.filter(t=>t.buffer);if(!active.length){$('exportStatus').textContent=tr('noExport');return}$('exportBtn').disabled=true;$('exportStatus').textContent=tr('exporting');try{const rate=44100,duration=Math.max(...active.map(t=>t.buffer.duration)),length=Math.ceil(duration*rate);if(length*2*4>700*1024*1024)throw Error('Le morceau est trop long pour la mémoire disponible. Exporte des parties plus courtes.');const off=new OfflineAudioContext(2,length,rate);const low=off.createBiquadFilter();low.type='lowshelf';low.frequency.value=250;low.gain.value=+$('low').value;const mid=off.createBiquadFilter();mid.type='peaking';mid.frequency.value=1200;mid.Q.value=1;mid.gain.value=+$('mid').value;const high=off.createBiquadFilter();high.type='highshelf';high.frequency.value=5000;high.gain.value=+$('high').value;const dry=off.createGain(),wet=off.createGain(),conv=off.createConvolver(),delay=off.createDelay(2),delayWet=off.createGain(),feedback=off.createGain(),comp=off.createDynamicsCompressor(),lim=off.createDynamicsCompressor(),master=off.createGain();const impulse=off.createBuffer(2,Math.floor(rate*1.7),rate);for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.7)}conv.buffer=impulse;delay.delayTime.value=.32;feedback.gain.value=.18;wet.gain.value=+$('reverb').value/100;delayWet.gain.value=+$('delay').value/100*.38;comp.threshold.value=-8-(+$('compression').value*.32);comp.ratio.value=1+(+$('compression').value/100)*5;lim.threshold.value=-1-(+$('limiter').value*.07);lim.knee.value=0;lim.ratio.value=20;master.gain.value=+$('master').value/100;low.connect(mid);mid.connect(high);high.connect(dry);dry.connect(comp);high.connect(conv);conv.connect(wet);wet.connect(comp);high.connect(delay);delay.connect(delayWet);delayWet.connect(comp);delayWet.connect(feedback);feedback.connect(delay);comp.connect(lim);lim.connect(master);master.connect(off.destination);const solo=active.some(t=>t.solo);active.forEach(t=>{if(t.mute||(solo&&!t.solo))return;const src=off.createBufferSource(),gain=off.createGain(),pan=off.createStereoPanner();src.buffer=t.buffer;gain.gain.value=t.volume;pan.pan.value=t.pan;src.connect(gain);gain.connect(pan);pan.connect(low);src.start(0)});const rendered=await off.startRendering(),blob=encodeWav(rendered),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(($('projectName').value||'congo-sound-pro').trim().replace(/[^a-z0-9_-]+/gi,'_')||'congo-sound-pro')+'.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);$('exportStatus').textContent=tr('exported')}catch(e){$('exportStatus').textContent=tr('exportError')+e.message}finally{$('exportBtn').disabled=false}}
+$('exportBtn').onclick=exportWav;
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(Error(tr('dbUnsupported')));return}const req=indexedDB.open('CongoSoundProDB',2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('projects'))db.createObjectStore('projects')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveProject(){try{const db=await openDB(),saved=[];for(const t of state.tracks){saved.push({name:t.name,blob:t.buffer?encodeWav(t.buffer):null,volume:t.volume,pan:t.pan,mute:t.mute,solo:t.solo})}const controls={};['low','mid','high','reverb','delay','master','compression','limiter'].forEach(id=>controls[id]=$(id).value);await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put({projectName:$('projectName').value,tracks:saved,controls},'current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});db.close();setStatus(tr('saved'))}catch(e){setStatus(tr('saveError')+e.message,'error')}}
+async function loadProject(){try{stopPlayback();const db=await openDB();const data=await new Promise((resolve,reject)=>{const req=db.transaction('projects').objectStore('projects').get('current');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});if(!data){db.close();setStatus(tr('noSave'),'warn');return}initAudio();await state.ctx.resume();state.tracks=[];for(const t of data.tracks){const buffer=t.blob?await state.ctx.decodeAudioData(await t.blob.arrayBuffer()):null;state.tracks.push({...t,buffer})}$('projectName').value=data.projectName||'Mon premier morceau';Object.entries(data.controls||{}).forEach(([id,value])=>{if($(id)){$(id).value=value;$(id).dispatchEvent(new Event('input'))}});renderTracks();$('fileInfo').textContent=state.tracks.filter(t=>t.buffer).length+' '+tr('imported');db.close();setStatus(tr('loaded'))}catch(e){setStatus(tr('loadError')+e.message,'error')}}
+$('saveBtn').onclick=saveProject;$('loadBtn').onclick=loadProject;
+window.addEventListener('beforeunload',()=>{stopSources();state.stream?.getTracks().forEach(t=>t.stop())});drawLive();renderTracks();
 </script>
 </body>
 </html>
