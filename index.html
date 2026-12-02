@@ -1,73 +1,219 @@
-♫ CONGO SOUND PRO
-RECORDING • MULTITRACK • MIXING • MASTERING
-STUDIO 1.0 • FR
-INTERNATIONAL MUSIC STUDIO
-Ton studio. Toutes tes pistes. Un seul morceau.
-Importe l'instrumentale, enregistre ta voix en même temps que sa lecture, puis édite chaque passage sur la timeline.
 
-Mon premier morceau
-Renommer
-Durée de la timeline
-4 minutes
-Prêt. Commence par importer ton instrumental. Utilise un casque pour enregistrer proprement.
-01 — Importer les pistes
-Tu peux importer une instrumentale, des voix, des chœurs et des effets audio.
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONGO SOUND PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#f4f5fa;font-family:Arial,sans-serif}
+header{padding:20px;background:#191f2b;border-bottom:1px solid #30394b}
+h1{margin:0;color:#67e0a3;font-size:25px}
+header p{margin:7px 0 0;color:#aab4c5;font-size:13px}
+main{padding:15px;max-width:1000px;margin:auto}
+section{background:#191f2b;border:1px solid #30394b;border-radius:12px;padding:15px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 13px;color:#67e0a3}
+button,.filebtn{border:0;border-radius:8px;padding:11px 13px;margin:4px 3px 4px 0;background:#2b3547;color:white;font-weight:bold}
+button.primary{background:#168653}
+button.danger{background:#a83b48}
+button:disabled{opacity:.4}
+input[type=file]{display:none}
+input[type=range]{width:100%;accent-color:#67e0a3}
+input[type=text]{background:#101722;color:white;border:1px solid #45516a;padding:10px;border-radius:7px;max-width:100%}
+.track{background:#111722;border:1px solid #354157;border-radius:9px;padding:12px;margin:10px 0}
+.tracktop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trackname{font-weight:bold;color:#fff}
+.track small{color:#aab4c5}
+audio{width:100%;height:38px;margin-top:8px}
+.controls{display:flex;gap:5px;flex-wrap:wrap}
+.controls button{font-size:12px;padding:8px}
+.meter{height:12px;background:#30394b;border-radius:8px;overflow:hidden;margin-top:8px}
+#level{height:100%;width:0;background:#67e0a3}
+#status{color:#f4d27a;line-height:1.5}
+.note{color:#aab4c5;font-size:12px;line-height:1.5}
+#tracks:empty:after{content:"Importe ton instrumental ou enregistre une voix pour commencer.";color:#aab4c5}
+</style>
+</head>
+<body>
+<header>
+<h1>CONGO SOUND PRO</h1>
+<p>RECORDING • MIXING • MULTITRACK STUDIO</p>
+<p>Création musicale depuis le Congo vers le monde.</p>
+</header>
+<main>
+<section>
+<h2>01 — MON PROJET</h2>
+<input id="projectName" type="text" value="Mon premier morceau" aria-label="Nom du projet">
+<button onclick="saveProject()">SAUVEGARDER LE PROJET</button>
+<button onclick="loadProject()">RECHARGER LE PROJET</button>
+<p class="note">Le projet est conservé dans le stockage de ce navigateur. Garde les fichiers audio originaux sur ton téléphone.</p>
+</section>
 
-Aucun fichier choisi
-+ Piste vide
-02 — Transport et enregistrement synchronisé
-Place le curseur à l'endroit voulu. « Enregistrer sur le beat » lance la lecture et la prise au même repère.
+<section>
+<h2>02 — AJOUTER DES PISTES</h2>
+<label class="filebtn"><input id="audioFiles" type="file" accept="audio/*" multiple>＋ IMPORTER AUDIO</label>
+<button class="primary" onclick="addTrack()">＋ PISTE VIDE</button>
+<p class="note">Importe ton instrumental, puis ajoute d'autres pistes pour les voix et les prises séparées.</p>
+</section>
 
-▶ Lecture
-Ⅱ Pause
-■ Stop
-● Enregistrer sur le beat
-■ Terminer la prise
-00:00.0
-Position de lecture — déplace le curseur
+<section>
+<h2>03 — ENREGISTREMENT VOCAL</h2>
+<button class="primary" id="recordBtn" onclick="startRecording()">● ENREGISTRER</button>
+<button class="danger" id="stopBtn" onclick="stopRecording()" disabled>■ ARRÊTER</button>
+<p class="note">Lance l'instrumental avec le bouton LIRE avant de commencer à chanter. L'enregistrement vocal sera ajouté comme une nouvelle piste.</p>
+<div class="meter"><div id="level"></div></div>
+</section>
 
-00:00.0
-0 piste(s)
-Casque recommandé
-03 — Timeline multipiste
-Appuie sur un clip pour le sélectionner. Fais-le glisser horizontalement pour le déplacer. Utilise « Couper au curseur » pour séparer une mauvaise partie.
+<section>
+<h2>04 — COMMANDES DU STUDIO</h2>
+<button class="primary" onclick="playAll()">▶ LIRE LES PISTES</button>
+<button onclick="pauseAll()">Ⅱ PAUSE</button>
+<button class="danger" onclick="stopAll()">■ ARRÊTER</button>
+<button onclick="downloadMix()">↓ EXPORTER LES PISTES</button>
+<p id="status">Studio prêt. Importe un instrumental pour commencer.</p>
+</section>
 
-00:0000:2400:4801:1201:3602:0002:2402:4803:1203:3604:00
-✂ Couper au curseur
-Supprimer le passage sélectionné
-Dupliquer le passage
-Annuler la dernière coupe
-Aucun passage sélectionné.
+<section>
+<h2>05 — TABLE DE MIXAGE ET PISTES</h2>
+<div id="tracks"></div>
+</section>
+<p class="note">Conseil : utilise Chrome avec l'autorisation du microphone. L'accès au microphone nécessite une page sécurisée HTTPS. <a href="https://developer.mozilla.org/fr/docs/Web/API/MediaDevices/getUserMedia" target="_blank" style="color:#67e0a3">En savoir plus</a>.</p>
+</main>
 
-04 — Mixage et effets master
-Régle les pistes individuellement dans leur panneau à gauche, puis ajuste le traitement général ici.
+<script>
+const tracks=[];
+let recorder=null, micStream=null, chunks=[], recording=false;
+const $=id=>document.getElementById(id);
+function message(t){$("status").textContent=t}
+function safeName(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-Basses (Low) 0 dB
+function makeTrack(name,url,blob){
+ const t={id:Date.now()+Math.random(),name,url,blob,muted:false,volume:1,audio:new Audio(url)};
+ t.audio.preload="auto";
+ t.audio.onended=()=>{};
+ tracks.push(t); render(); message("Piste ajoutée : "+name);
+}
+function addTrack(){makeTrack("Nouvelle piste "+(tracks.length+1),"",null)}
+$("audioFiles").addEventListener("change",e=>{
+ [...e.target.files].forEach(file=>{
+  const url=URL.createObjectURL(file);makeTrack(file.name,url,file);
+ });
+ e.target.value="";
+});
+function render(){
+ const box=$("tracks");box.innerHTML="";
+ tracks.forEach((t,i)=>{
+  const d=document.createElement("div");d.className="track";
+  d.innerHTML=`<div class="tracktop"><span class="trackname">${safeName(t.name)}</span><span class="note">PISTE ${i+1}</span></div>
+  <audio controls preload="metadata"></audio>
+  <div class="controls">
+  <button data-act="mute">${t.muted?"ACTIVER":"MUET"}</button>
+  <button data-act="rename">RENOMMER</button>
+  <button data-act="duplicate">DUPLIQUER</button>
+  <button data-act="delete" class="danger">SUPPRIMER</button>
+  </div>
+  <small>Volume : <span>${Math.round(t.volume*100)}%</span></small>
+  <input type="range" min="0" max="1" step="0.01" value="${t.volume}">
+  `;
+  const player=d.querySelector("audio");player.src=t.url;
+  player.volume=t.muted?0:t.volume;
+  player.addEventListener("play",()=>{});
+  d.querySelector('[data-act="mute"]').onclick=()=>{t.muted=!t.muted;render()};
+  d.querySelector('[data-act="rename"]').onclick=()=>{const n=prompt("Nom de la piste :",t.name);if(n){t.name=n;render()}};
+  d.querySelector('[data-act="duplicate"]').onclick=()=>{if(t.blob){makeTrack(t.name+" copie",URL.createObjectURL(t.blob),t.blob)}else message("Cette piste ne peut pas être dupliquée sans son fichier audio.")};
+  d.querySelector('[data-act="delete"]').onclick=()=>{if(confirm("Supprimer cette piste ?")){t.audio.pause();tracks.splice(i,1);render()}};
+  const range=d.querySelector('input[type="range"]');
+  range.oninput=()=>{t.volume=Number(range.value);t.audio.volume=t.muted?0:t.volume;d.querySelector("small span").textContent=Math.round(t.volume*100)+"%"};
+  box.appendChild(d);
+ });
+}
+async function playAll(){
+ let started=0;
+ for(const t of tracks){
+  if(!t.url)continue;
+  t.audio.volume=t.muted?0:t.volume;
+  try{t.audio.currentTime=0;await t.audio.play();started++}catch(e){}
+ }
+ message(started?started+" piste(s) lancée(s).":"Ajoute d'abord un fichier audio à une piste.");
+}
+function pauseAll(){tracks.forEach(t=>t.audio.pause());message("Lecture en pause.")}
+function stopAll(){tracks.forEach(t=>{t.audio.pause();try{t.audio.currentTime=0}catch(e){}});message("Lecture arrêtée.")}
 
-Médiums (Mid) 0 dB
-
-Aigus (High) 0 dB
-
-Réverbération 12 %
-
-Écho / Delay 0 %
-
-Compression 25 %
-
-Limiteur 75 %
-
-Volume master 85 %
-
-Réinitialiser les effets
-Export WAV 44,1 kHz / 16 bits
-05 — Sauvegarde et export
-La sauvegarde conserve les clips et les réglages dans le navigateur de cet appareil. Télécharge aussi régulièrement ton mix WAV.
-
-Sauvegarder le projet
-Charger la sauvegarde
-⬇ Exporter le mix WAV
-Aucun export effectué.
-
-Important : cette version fonctionne dans le navigateur. La sauvegarde est locale, pas dans le cloud. Le moteur Auto-Tune professionnel, les comptes artistes et les paiements nécessitent des intégrations spécialisées et ne sont pas simulés ici.
-
-CONGO SOUND PRO © 2026 — Made in Congo, for the world.
+async function startRecording(){
+ if(recording)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  message("Microphone non disponible. Ouvre le studio avec Chrome en HTTPS.");return;
+ }
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks=[];
+  let options={};
+  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
+  else if(MediaRecorder.isTypeSupported("audio/mp4"))options.mimeType="audio/mp4";
+  recorder=new MediaRecorder(micStream,options);
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   const type=recorder.mimeType||"audio/webm";
+   const blob=new Blob(chunks,{type});
+   const url=URL.createObjectURL(blob);
+   makeTrack("Voix enregistrée "+(tracks.length+1),url,blob);
+   micStream.getTracks().forEach(track=>track.stop());
+   micStream=null;recording=false;
+   $("recordBtn").disabled=false;$("stopBtn").disabled=true;
+   $("level").style.width="0";
+   message("Enregistrement terminé. Ta voix est ajoutée dans une piste séparée.");
+  };
+  recorder.onerror=()=>message("Erreur pendant l'enregistrement. Réessaie.");
+  recorder.start(250);
+  recording=true;$("recordBtn").disabled=true;$("stopBtn").disabled=false;
+  message("Enregistrement en cours. Chante maintenant.");
+  showMicLevel(micStream);
+ }catch(e){
+  message("Microphone refusé ou indisponible : "+e.message);
+ }
+}
+function stopRecording(){
+ if(recorder&&recording&&recorder.state!=="inactive")recorder.stop();
+}
+function showMicLevel(stream){
+ try{
+  const ctx=new AudioContext(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
+  analyser.fftSize=256;source.connect(analyser);
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  function tick(){
+   if(!recording){ctx.close();return}
+   analyser.getByteTimeDomainData(data);
+   let sum=0;for(const v of data)sum+=(v-128)*(v-128);
+   const rms=Math.sqrt(sum/data.length);
+   $("level").style.width=Math.min(100,rms*1.7)+"%";
+   requestAnimationFrame(tick);
+  }tick();
+ }catch(e){}
+}
+function saveProject(){
+ const data={name:$("projectName").value,tracks:tracks.map(t=>({name:t.name,muted:t.muted,volume:t.volume}))};
+ localStorage.setItem("csp_project",JSON.stringify(data));
+ message("Noms et réglages des pistes sauvegardés sur cet appareil.");
+}
+function loadProject(){
+ const raw=localStorage.getItem("csp_project");
+ if(!raw){message("Aucun projet sauvegardé dans ce navigateur.");return}
+ const data=JSON.parse(raw);$("projectName").value=data.name||"Mon projet";
+ data.tracks.forEach((saved,i)=>{if(tracks[i]){tracks[i].name=saved.name;tracks[i].muted=saved.muted;tracks[i].volume=saved.volume}});
+ render();message("Réglages du projet rechargés. Réimporte les fichiers audio si nécessaire.");
+}
+function downloadMix(){
+ if(!tracks.length){message("Aucune piste à exporter.");return}
+ tracks.forEach((t,i)=>{
+  if(!t.blob)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(t.blob);
+  const ext=t.blob.type.includes("mp4")?"m4a":"webm";
+  a.download=(t.name||"piste-"+(i+1)).replace(/[^\w-]+/g,"_")+"."+ext;
+  a.click();
+ });
+ message("Téléchargement des pistes enregistrées/importées. Les pistes vides ne sont pas exportées.");
+}
+</script>
+</body>
+</html>
