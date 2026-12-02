@@ -7,32 +7,35 @@
 <title>CONGO SOUND PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131b;color:#f4f5fa;font-family:Arial,sans-serif}
-header{padding:20px;background:#191f2b;border-bottom:1px solid #30394b}
-h1{margin:0;color:#67e0a3;font-size:25px}
-header p{margin:7px 0 0;color:#aab4c5;font-size:13px}
-main{padding:15px;max-width:1000px;margin:auto}
-section{background:#191f2b;border:1px solid #30394b;border-radius:12px;padding:15px;margin-bottom:14px}
-h2{font-size:16px;margin:0 0 13px;color:#67e0a3}
-button,.filebtn{border:0;border-radius:8px;padding:11px 13px;margin:4px 3px 4px 0;background:#2b3547;color:white;font-weight:bold}
-button.primary{background:#168653}
-button.danger{background:#a83b48}
-button:disabled{opacity:.4}
+body{margin:0;background:#08090d;color:#fff;font-family:Arial,sans-serif}
+header{padding:16px;background:#151923;border-bottom:1px solid #343b4a}
+h1{margin:0;color:#5ce0a2;font-size:23px}
+header p{color:#aab4c5;font-size:12px;margin:6px 0}
+main{padding:10px}
+.panel{background:#151923;border:1px solid #30394b;border-radius:10px;padding:12px;margin-bottom:12px}
+h2{font-size:14px;color:#5ce0a2;margin:0 0 12px}
+button,.file{border:0;border-radius:8px;padding:10px 12px;background:#30394b;color:white;font-weight:bold;font-size:12px;margin:3px}
+.green{background:#148b58}
+.red{background:#b83232}
 input[type=file]{display:none}
-input[type=range]{width:100%;accent-color:#67e0a3}
-input[type=text]{background:#101722;color:white;border:1px solid #45516a;padding:10px;border-radius:7px;max-width:100%}
-.track{background:#111722;border:1px solid #354157;border-radius:9px;padding:12px;margin:10px 0}
-.tracktop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.trackname{font-weight:bold;color:#fff}
-.track small{color:#aab4c5}
-audio{width:100%;height:38px;margin-top:8px}
-.controls{display:flex;gap:5px;flex-wrap:wrap}
-.controls button{font-size:12px;padding:8px}
-.meter{height:12px;background:#30394b;border-radius:8px;overflow:hidden;margin-top:8px}
-#level{height:100%;width:0;background:#67e0a3}
-#status{color:#f4d27a;line-height:1.5}
-.note{color:#aab4c5;font-size:12px;line-height:1.5}
-#tracks:empty:after{content:"Importe ton instrumental ou enregistre une voix pour commencer.";color:#aab4c5}
+input[type=text]{background:#0c111a;color:white;border:1px solid #45516a;padding:10px;border-radius:7px;width:100%}
+#time{font-size:23px;color:#5ce0a2;font-weight:bold;margin-bottom:8px}
+#timeline{overflow-x:auto;background:#080a0e;position:relative}
+.ruler{height:30px;display:flex;margin-left:112px;width:1200px;color:#aab4c5;font-size:11px}
+.ruler span{width:100px;border-left:1px solid #586174;padding:5px}
+.track{display:flex;min-height:105px;border-top:1px solid #30394b;width:1312px}
+.info{width:112px;flex-shrink:0;padding:12px 6px;background:#151923}
+.trackname{font-weight:bold;font-size:14px;margin-bottom:6px}
+.tracktype{font-size:10px;color:#b7c0d0}
+.lane{width:1200px;height:104px;position:relative;background:#0c1018;overflow:hidden}
+.clip{position:absolute;left:0;top:10px;height:82px;width:100%;border-radius:9px;overflow:hidden}
+.clip canvas{width:100%;height:100%}
+.empty{position:absolute;top:40px;left:12px;color:#69758a;font-size:12px}
+#cursor{position:absolute;left:112px;top:0;bottom:0;width:2px;background:white;z-index:5;pointer-events:none}
+#cursor:before{content:"";position:absolute;top:0;left:-5px;width:12px;height:12px;background:white;border-radius:50%}
+.volume{width:90%;accent-color:#5ce0a2}
+.small{font-size:11px;color:#aab4c5;line-height:1.6}
+#status{font-size:12px;color:#f2d27b;margin-top:8px;min-height:20px}
 </style>
 </head>
 <body>
@@ -42,178 +45,209 @@ audio{width:100%;height:38px;margin-top:8px}
 <p>Création musicale depuis le Congo vers le monde.</p>
 </header>
 <main>
-<section>
+<section class="panel">
 <h2>01 — MON PROJET</h2>
-<input id="projectName" type="text" value="Mon premier morceau" aria-label="Nom du projet">
-<button onclick="saveProject()">SAUVEGARDER LE PROJET</button>
-<button onclick="loadProject()">RECHARGER LE PROJET</button>
-<p class="note">Le projet est conservé dans le stockage de ce navigateur. Garde les fichiers audio originaux sur ton téléphone.</p>
+<input id="project" type="text" value="Mon premier morceau">
 </section>
 
-<section>
-<h2>02 — AJOUTER DES PISTES</h2>
-<label class="filebtn"><input id="audioFiles" type="file" accept="audio/*" multiple>＋ IMPORTER AUDIO</label>
-<button class="primary" onclick="addTrack()">＋ PISTE VIDE</button>
-<p class="note">Importe ton instrumental, puis ajoute d'autres pistes pour les voix et les prises séparées.</p>
+<section class="panel">
+<h2>02 — MON STUDIO MULTIPISTE</h2>
+<div id="time">00:00.0</div>
+<div>
+<label class="file">＋ IMPORTER INSTRUMENTAL<input id="beatFile" type="file" accept="audio/*"></label>
+<label class="file">＋ IMPORTER VOIX<input id="voiceFile" type="file" accept="audio/*" multiple></label>
+<button onclick="addVoice()">＋ PISTE VOIX</button>
+<button onclick="addChoir()">＋ CHŒURS</button>
+</div>
+<div id="timeline">
+<div class="ruler" id="ruler"></div>
+<div id="tracklist"></div>
+<div id="cursor"></div>
+</div>
+<p class="small">Piste 1 : instrumental. Piste 2 : voix principale. Pistes suivantes : reprises et chœurs. Chaque piste possède son propre volume.</p>
 </section>
 
-<section>
+<section class="panel">
 <h2>03 — ENREGISTREMENT VOCAL</h2>
-<button class="primary" id="recordBtn" onclick="startRecording()">● ENREGISTRER</button>
-<button class="danger" id="stopBtn" onclick="stopRecording()" disabled>■ ARRÊTER</button>
-<p class="note">Lance l'instrumental avec le bouton LIRE avant de commencer à chanter. L'enregistrement vocal sera ajouté comme une nouvelle piste.</p>
-<div class="meter"><div id="level"></div></div>
+<button class="green" id="record" onclick="startRecord()">● ENREGISTRER AVEC L'INSTRUMENTAL</button>
+<button class="red" id="stopRecord" onclick="finishRecord()" disabled>■ ARRÊTER</button>
+<p class="small">Mets tes écouteurs. L'instrumental démarre pendant l'enregistrement de ta voix.</p>
 </section>
 
-<section>
+<section class="panel">
 <h2>04 — COMMANDES DU STUDIO</h2>
-<button class="primary" onclick="playAll()">▶ LIRE LES PISTES</button>
+<button class="green" onclick="playAll()">▶ LIRE</button>
 <button onclick="pauseAll()">Ⅱ PAUSE</button>
-<button class="danger" onclick="stopAll()">■ ARRÊTER</button>
-<button onclick="downloadMix()">↓ EXPORTER LES PISTES</button>
-<p id="status">Studio prêt. Importe un instrumental pour commencer.</p>
+<button class="red" onclick="stopAll()">■ STOP</button>
+<button onclick="saveSettings()">SAUVEGARDER RÉGLAGES</button>
+<div id="status">Studio prêt. Importe ton instrumental pour commencer.</div>
 </section>
 
-<section>
-<h2>05 — TABLE DE MIXAGE ET PISTES</h2>
-<div id="tracks"></div>
+<section class="panel">
+<h2>05 — TABLE DE MIXAGE</h2>
+<div id="mixer"></div>
 </section>
-<p class="note">Conseil : utilise Chrome avec l'autorisation du microphone. L'accès au microphone nécessite une page sécurisée HTTPS. <a href="https://developer.mozilla.org/fr/docs/Web/API/MediaDevices/getUserMedia" target="_blank" style="color:#67e0a3">En savoir plus</a>.</p>
 </main>
 
 <script>
-const tracks=[];
-let recorder=null, micStream=null, chunks=[], recording=false;
+const colors=["#e9362b","#d9a126","#d65b17","#237dc2","#13a8a7","#8056c9","#b64d9d"];
+let tracks=[],ctx=null,playing=false,recording=false,media=null,mic=null,raf=0,position=0,startedAt=0;
 const $=id=>document.getElementById(id);
-function message(t){$("status").textContent=t}
-function safeName(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-function makeTrack(name,url,blob){
- const t={id:Date.now()+Math.random(),name,url,blob,muted:false,volume:1,audio:new Audio(url)};
- t.audio.preload="auto";
- t.audio.onended=()=>{};
- tracks.push(t); render(); message("Piste ajoutée : "+name);
+function status(s){$("status").textContent=s}
+function clock(s){let m=Math.floor(s/60),v=(s%60).toFixed(1);return String(m).padStart(2,"0")+":"+String(v).padStart(4,"0")}
+function addTrack(name,file=null){
+ const t={name,file,buffer:null,gain:1,mute:false,color:colors[tracks.length%colors.length],source:null,gainNode:null};
+ tracks.push(t);render();if(file)loadAudio(t,file);return t;
 }
-function addTrack(){makeTrack("Nouvelle piste "+(tracks.length+1),"",null)}
-$("audioFiles").addEventListener("change",e=>{
- [...e.target.files].forEach(file=>{
-  const url=URL.createObjectURL(file);makeTrack(file.name,url,file);
- });
- e.target.value="";
-});
+async function loadAudio(t,file){
+ try{
+  if(!ctx)ctx=new AudioContext();
+  const data=await file.arrayBuffer();
+  t.buffer=await ctx.decodeAudioData(data);
+  t.file=file;
+  render();
+  status(t.name+" chargé correctement.");
+ }catch(e){status("Impossible de lire ce fichier audio. Essaie un fichier WAV ou MP3.");}
+}
 function render(){
- const box=$("tracks");box.innerHTML="";
+ const list=$("tracklist"),mix=$("mixer");
+ list.innerHTML="";mix.innerHTML="";
  tracks.forEach((t,i)=>{
-  const d=document.createElement("div");d.className="track";
-  d.innerHTML=`<div class="tracktop"><span class="trackname">${safeName(t.name)}</span><span class="note">PISTE ${i+1}</span></div>
-  <audio controls preload="metadata"></audio>
-  <div class="controls">
-  <button data-act="mute">${t.muted?"ACTIVER":"MUET"}</button>
-  <button data-act="rename">RENOMMER</button>
-  <button data-act="duplicate">DUPLIQUER</button>
-  <button data-act="delete" class="danger">SUPPRIMER</button>
-  </div>
-  <small>Volume : <span>${Math.round(t.volume*100)}%</span></small>
-  <input type="range" min="0" max="1" step="0.01" value="${t.volume}">
-  `;
-  const player=d.querySelector("audio");player.src=t.url;
-  player.volume=t.muted?0:t.volume;
-  player.addEventListener("play",()=>{});
-  d.querySelector('[data-act="mute"]').onclick=()=>{t.muted=!t.muted;render()};
-  d.querySelector('[data-act="rename"]').onclick=()=>{const n=prompt("Nom de la piste :",t.name);if(n){t.name=n;render()}};
-  d.querySelector('[data-act="duplicate"]').onclick=()=>{if(t.blob){makeTrack(t.name+" copie",URL.createObjectURL(t.blob),t.blob)}else message("Cette piste ne peut pas être dupliquée sans son fichier audio.")};
-  d.querySelector('[data-act="delete"]').onclick=()=>{if(confirm("Supprimer cette piste ?")){t.audio.pause();tracks.splice(i,1);render()}};
-  const range=d.querySelector('input[type="range"]');
-  range.oninput=()=>{t.volume=Number(range.value);t.audio.volume=t.muted?0:t.volume;d.querySelector("small span").textContent=Math.round(t.volume*100)+"%"};
-  box.appendChild(d);
+  const row=document.createElement("div");row.className="track";
+  const info=document.createElement("div");info.className="info";
+  const nm=document.createElement("div");nm.className="trackname";nm.textContent=t.name;
+  nm.style.color=t.color;
+  const sub=document.createElement("div");sub.className="tracktype";sub.textContent="PISTE "+(i+1);
+  const mute=document.createElement("button");mute.textContent=t.mute?"SON":"MUET";mute.onclick=()=>{t.mute=!t.mute;applyVolumes();render()};
+  info.append(nm,sub,mute);
+  const lane=document.createElement("div");lane.className="lane";
+  if(t.buffer){
+   const clip=document.createElement("div");clip.className="clip";clip.style.background=t.color;
+   const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=100;
+   drawWave(canvas,t.buffer);
+   clip.append(canvas);lane.append(clip);
+  }else{
+   const empty=document.createElement("div");empty.className="empty";empty.textContent="Piste vide — prête à enregistrer";lane.append(empty);
+  }
+  lane.onclick=e=>{
+   const r=lane.getBoundingClientRect();
+   const sec=(e.clientX-r.left)/1200*60;
+   seek(sec);
+  };
+  row.append(info,lane);list.append(row);
+  const line=document.createElement("div");line.className="small";
+  line.textContent=t.name+" — volume";
+  const vol=document.createElement("input");vol.type="range";vol.className="volume";vol.min=0;vol.max=1;vol.step=.01;vol.value=t.gain;
+  vol.oninput=()=>{t.gain=+vol.value;applyVolumes()};
+  mix.append(line,vol);
  });
+}
+function drawWave(canvas,buffer){
+ const c=canvas.getContext("2d"),data=buffer.getChannelData(0);
+ c.fillStyle="rgba(255,255,255,.85)";
+ const step=Math.max(1,Math.floor(data.length/canvas.width));
+ for(let x=0;x<canvas.width;x++){
+  let lo=1,hi=-1;
+  for(let j=0;j<step;j++){let v=data[x*step+j]||0;lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  c.fillRect(x,50+lo*43,1,Math.max(1,(hi-lo)*43));
+ }
+}
+function applyVolumes(){
+ tracks.forEach(t=>{if(t.gainNode)t.gainNode.gain.setTargetAtTime(t.mute?0:t.gain,ctx.currentTime,.01)});
+}
+function makeRuler(){
+ $("ruler").innerHTML="";
+ for(let i=0;i<13;i++){let s=document.createElement("span");s.textContent=(i*5)+" s";$("ruler").append(s)}
 }
 async function playAll(){
- let started=0;
- for(const t of tracks){
-  if(!t.url)continue;
-  t.audio.volume=t.muted?0:t.volume;
-  try{t.audio.currentTime=0;await t.audio.play();started++}catch(e){}
- }
- message(started?started+" piste(s) lancée(s).":"Ajoute d'abord un fichier audio à une piste.");
-}
-function pauseAll(){tracks.forEach(t=>t.audio.pause());message("Lecture en pause.")}
-function stopAll(){tracks.forEach(t=>{t.audio.pause();try{t.audio.currentTime=0}catch(e){}});message("Lecture arrêtée.")}
-
-async function startRecording(){
- if(recording)return;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
-  message("Microphone non disponible. Ouvre le studio avec Chrome en HTTPS.");return;
- }
- try{
-  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  chunks=[];
-  let options={};
-  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
-  else if(MediaRecorder.isTypeSupported("audio/mp4"))options.mimeType="audio/mp4";
-  recorder=new MediaRecorder(micStream,options);
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{
-   const type=recorder.mimeType||"audio/webm";
-   const blob=new Blob(chunks,{type});
-   const url=URL.createObjectURL(blob);
-   makeTrack("Voix enregistrée "+(tracks.length+1),url,blob);
-   micStream.getTracks().forEach(track=>track.stop());
-   micStream=null;recording=false;
-   $("recordBtn").disabled=false;$("stopBtn").disabled=true;
-   $("level").style.width="0";
-   message("Enregistrement terminé. Ta voix est ajoutée dans une piste séparée.");
-  };
-  recorder.onerror=()=>message("Erreur pendant l'enregistrement. Réessaie.");
-  recorder.start(250);
-  recording=true;$("recordBtn").disabled=true;$("stopBtn").disabled=false;
-  message("Enregistrement en cours. Chante maintenant.");
-  showMicLevel(micStream);
- }catch(e){
-  message("Microphone refusé ou indisponible : "+e.message);
- }
-}
-function stopRecording(){
- if(recorder&&recording&&recorder.state!=="inactive")recorder.stop();
-}
-function showMicLevel(stream){
- try{
-  const ctx=new AudioContext(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
-  analyser.fftSize=256;source.connect(analyser);
-  const data=new Uint8Array(analyser.frequencyBinCount);
-  function tick(){
-   if(!recording){ctx.close();return}
-   analyser.getByteTimeDomainData(data);
-   let sum=0;for(const v of data)sum+=(v-128)*(v-128);
-   const rms=Math.sqrt(sum/data.length);
-   $("level").style.width=Math.min(100,rms*1.7)+"%";
-   requestAnimationFrame(tick);
-  }tick();
- }catch(e){}
-}
-function saveProject(){
- const data={name:$("projectName").value,tracks:tracks.map(t=>({name:t.name,muted:t.muted,volume:t.volume}))};
- localStorage.setItem("csp_project",JSON.stringify(data));
- message("Noms et réglages des pistes sauvegardés sur cet appareil.");
-}
-function loadProject(){
- const raw=localStorage.getItem("csp_project");
- if(!raw){message("Aucun projet sauvegardé dans ce navigateur.");return}
- const data=JSON.parse(raw);$("projectName").value=data.name||"Mon projet";
- data.tracks.forEach((saved,i)=>{if(tracks[i]){tracks[i].name=saved.name;tracks[i].muted=saved.muted;tracks[i].volume=saved.volume}});
- render();message("Réglages du projet rechargés. Réimporte les fichiers audio si nécessaire.");
-}
-function downloadMix(){
- if(!tracks.length){message("Aucune piste à exporter.");return}
- tracks.forEach((t,i)=>{
-  if(!t.blob)return;
-  const a=document.createElement("a");a.href=URL.createObjectURL(t.blob);
-  const ext=t.blob.type.includes("mp4")?"m4a":"webm";
-  a.download=(t.name||"piste-"+(i+1)).replace(/[^\w-]+/g,"_")+"."+ext;
-  a.click();
+ if(!ctx)ctx=new AudioContext();
+ await ctx.resume();
+ const valid=tracks.filter(t=>t.buffer);
+ if(!valid.length){status("Importe d'abord ton instrumental.");return}
+ stopSources();
+ const start=ctx.currentTime+.15;
+ valid.forEach(t=>{
+  const src=ctx.createBufferSource(),gain=ctx.createGain();
+  src.buffer=t.buffer;gain.gain.value=t.mute?0:t.gain;
+  src.connect(gain);gain.connect(ctx.destination);
+  src.start(start,Math.min(position,t.buffer.duration));
+  t.source=src;t.gainNode=gain;
  });
- message("Téléchargement des pistes enregistrées/importées. Les pistes vides ne sont pas exportées.");
+ startedAt=start-position;playing=true;animate();
+ status("Lecture des pistes synchronisée.");
 }
+function stopSources(){tracks.forEach(t=>{if(t.source){try{t.source.stop()}catch(e){}t.source=null;t.gainNode=null}})}
+function pauseAll(){
+ if(playing)position=Math.max(0,ctx.currentTime-startedAt);
+ playing=false;cancelAnimationFrame(raf);stopSources();status("Lecture en pause.");
+}
+function stopAll(){pauseAll();position=0;updateTime();status("Lecture arrêtée.")}
+function seek(s){position=Math.max(0,s);updateTime();if(playing)playAll()}
+function updateTime(){
+ $("time").textContent=clock(position);
+ $("cursor").style.left=(112+Math.min(1,position/60)*1200)+"px";
+}
+function animate(){
+ if(!playing)return;
+ position=Math.max(0,ctx.currentTime-startedAt);
+ updateTime();raf=requestAnimationFrame(animate);
+}
+$("beatFile").onchange=e=>{
+ const f=e.target.files[0];if(f){tracks.forEach(t=>{if(t.name==="Instrumental"){tracks.splice(tracks.indexOf(t),1)}});const t=addTrack("Instrumental",f);t.color=colors[0];render()}e.target.value="";
+};
+$("voiceFile").onchange=e=>{[...e.target.files].forEach(f=>addTrack(f.name,f));e.target.value=""};
+function addVoice(){addTrack("Voix "+(tracks.length+1))}
+function addChoir(){addTrack("Chœurs "+(tracks.length+1))}
+async function startRecord(){
+ if(recording)return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status("Microphone non disponible. Utilise Chrome et HTTPS.");return}
+ const beat=tracks.find(t=>t.name==="Instrumental"&&t.buffer);
+ if(!beat){status("Importe ton instrumental avant de commencer.");return}
+ try{
+  if(!ctx)ctx=new AudioContext();
+  await ctx.resume();
+  mic=await navigator.mediaDevices.getUserMedia({audio:true});
+  let chunks=[],opts={};
+  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))opts.mimeType="audio/webm;codecs=opus";
+  media=new MediaRecorder(mic,opts);
+  media.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  media.onstop=()=>{
+   const blob=new Blob(chunks,{type:media.mimeType||"audio/webm"});
+   const t=addTrack("Voix principale",blob);t.color=colors[1];
+   loadAudio(t,blob);
+   mic.getTracks().forEach(x=>x.stop());mic=null;
+   recording=false;$("record").disabled=false;$("stopRecord").disabled=true;
+   status("Voix enregistrée. Les pistes sont séparées.");
+  };
+  position=0;media.start(200);recording=true;
+  $("record").disabled=true;$("stopRecord").disabled=false;
+  await playAll();
+  status("Tu enregistres : écoute l'instrumental dans tes écouteurs et chante.");
+ }catch(e){status("Erreur microphone : "+e.message);if(mic)mic.getTracks().forEach(x=>x.stop())}
+}
+function finishRecord(){
+ if(!recording)return;
+ if(media&&media.state!=="inactive")media.stop();
+ pauseAll();
+}
+function saveSettings(){
+ const data={project:$("project").value,tracks:tracks.map(t=>({name:t.name,gain:t.gain,mute:t.mute}))};
+ localStorage.setItem("csp_settings",JSON.stringify(data));
+ status("Réglages sauvegardés sur cet appareil. Garde les fichiers audio originaux.");
+}
+function restoreSettings(){
+ const data=localStorage.getItem("csp_settings");if(!data)return;
+ try{const d=JSON.parse(data);$("project").value=d.project||"Mon premier morceau"}catch(e){}
+}
+tracks=[
+ {name:"Instrumental",file:null,buffer:null,gain:1,mute:false,color:colors[0]},
+ {name:"Voix principale",file:null,buffer:null,gain:1,mute:false,color:colors[1]},
+ {name:"Deuxième prise",file:null,buffer:null,gain:1,mute:false,color:colors[2]},
+ {name:"Chœurs",file:null,buffer:null,gain:1,mute:false,color:colors[3]},
+ {name:"Piste supplémentaire",file:null,buffer:null,gain:1,mute:false,color:colors[4]}
+];
+makeRuler();restoreSettings();render();updateTime();
 </script>
 </body>
 </html>
