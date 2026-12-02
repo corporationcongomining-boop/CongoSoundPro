@@ -1,0 +1,24 @@
+
+{
+  "name": "Congo Sound Pro",
+  "short_name": "Sound Pro",
+  "description": "Studio professionnel d'enregistrement, mixage et mastering.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#10141d",
+  "theme_color": "#10141d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
