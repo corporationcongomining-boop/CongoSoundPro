@@ -15,6 +15,7 @@ main{padding:12px;max-width:1100px;margin:auto}
 .panel{background:#151d29;border:1px solid #344154;border-radius:12px;padding:14px;margin-bottom:14px}
 h2{font-size:15px;color:#5ce0a2;margin:0 0 12px}
 button,.file{display:inline-block;border:0;border-radius:8px;padding:11px 13px;background:#35445b;color:white;font-weight:bold;font-size:12px;margin:3px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 .green{background:#138657}.red{background:#a83232}
 input[type=file]{display:none}
 input[type=text]{background:#080d15;color:white;border:1px solid #53627a;padding:11px;border-radius:7px;width:100%}
@@ -22,13 +23,16 @@ input[type=range]{width:100%;accent-color:#5ce0a2}
 label{font-size:12px;color:#c4cedc}
 .control{margin:12px 0}
 #time{font-size:25px;color:#5ce0a2;margin-bottom:10px}
-.track{display:grid;grid-template-columns:120px 1fr;min-height:92px;border-top:1px solid #344154}
-.info{padding:12px 5px;font-size:12px}
+.track{display:grid;grid-template-columns:145px 1fr;min-height:92px;border-top:1px solid #344154}
+.info{padding:10px 5px;font-size:12px}
 .lane{background:#0a1019;position:relative;overflow:hidden;min-height:90px}
-.clip{height:65px;margin:12px;border-radius:6px;display:flex;align-items:center;padding:8px;font-size:12px;overflow:hidden}
+.clip{height:65px;margin:12px;border-radius:6px;display:flex;align-items:center;padding:8px;font-size:12px;overflow:hidden;white-space:nowrap}
 .small{font-size:11px;color:#aab7c8;line-height:1.6}
 #status{color:#f4d27b;font-size:12px;min-height:20px;margin-top:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.mixer-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px;align-items:center;margin:10px 0}
+.mixer-row span{font-size:12px;color:#c4cedc}
+@media(max-width:520px){.track{grid-template-columns:105px 1fr}.mixer-row{grid-template-columns:1fr 1fr}.mixer-row span{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -43,34 +47,34 @@ label{font-size:12px;color:#c4cedc}
 <input id="project" type="text" value="Mon premier morceau">
 <div style="margin-top:10px">
 <button onclick="saveProject()">SAUVEGARDER LE PROJET</button>
-<label class="file">CHARGER UN PROJET<input id="loadProject" type="file" accept=".json,application/json"></label>
+<label class="file">OUVRIR UN PROJET<input id="loadProject" type="file" accept=".json,application/json"></label>
 </div>
+<p class="small">Le projet est téléchargé sous forme de fichier JSON contenant les pistes audio. Garde ce fichier en lieu sûr.</p>
 </section>
 
 <section class="panel">
 <h2>02 — STUDIO MULTIPISTE</h2>
 <div id="time">00:00.0</div>
-<label class="file">＋ IMPORTER INSTRUMENTAL<input id="beatFile" type="file" accept="audio/*"></label>
+<label class="file">＋ INSTRUMENTAL<input id="beatFile" type="file" accept="audio/*"></label>
 <label class="file">＋ IMPORTER VOIX<input id="voiceFile" type="file" accept="audio/*" multiple></label>
 <button onclick="addTrack('Voix supplémentaire')">＋ PISTE VOIX</button>
 <button onclick="addTrack('Chœurs')">＋ CHŒURS</button>
 <div id="tracklist"></div>
-<p class="small">Chaque piste possède son volume et son bouton muet. Les pistes commencent ensemble à zéro.</p>
+<p class="small">Les pistes importées commencent ensemble à zéro. Chaque piste possède son volume, son panoramique et sa commande muet.</p>
 </section>
 
 <section class="panel">
 <h2>03 — ENREGISTREMENT VOCAL</h2>
 <button class="green" id="record" onclick="startRecord()">● ENREGISTRER</button>
 <button class="red" id="stopRecord" onclick="finishRecord()" disabled>■ ARRÊTER</button>
-<p class="small">Autorise le microphone et utilise des écouteurs pour éviter que l'instrumental soit repris par le micro.</p>
+<p class="small">Branche tes écouteurs avant d'enregistrer. Le microphone enregistre ta voix séparément de l'instrumental pour permettre le mixage ensuite.</p>
 </section>
 
 <section class="panel">
-<h2>04 — COMMANDES</h2>
-<button class="green" onclick="playAll()">▶ LIRE</button>
+<h2>04 — COMMANDES DU STUDIO</h2>
+<button class="green" onclick="playAll()">▶ LIRE / REPRENDRE</button>
 <button onclick="pauseAll()">Ⅱ PAUSE</button>
 <button class="red" onclick="stopAll()">■ STOP</button>
-<button onclick="exportWav()">EXPORTER WAV</button>
 <div id="status">Studio prêt. Importe ton instrumental pour commencer.</div>
 </section>
 
@@ -80,33 +84,43 @@ label{font-size:12px;color:#c4cedc}
 </section>
 
 <section class="panel">
-<h2>06 — EFFETS ET MASTERING</h2>
+<h2>06 — EFFETS PROFESSIONNELS</h2>
 <div class="grid">
-<div class="control"><label>LOW — Graves</label><input id="low" type="range" min="-12" max="12" value="0"></div>
-<div class="control"><label>MID — Médiums</label><input id="mid" type="range" min="-12" max="12" value="0"></div>
-<div class="control"><label>HIGH — Aigus</label><input id="high" type="range" min="-12" max="12" value="0"></div>
-<div class="control"><label>RÉVERBÉRATION</label><input id="reverb" type="range" min="0" max="70" value="0"></div>
-<div class="control"><label>DÉLAI</label><input id="delay" type="range" min="0" max="50" value="0"></div>
+<div class="control"><label>LOW — GRAVES</label><input id="low" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>MID — MÉDIUMS</label><input id="mid" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>HIGH — AIGUS</label><input id="high" type="range" min="-12" max="12" value="0"></div>
+<div class="control"><label>RÉVERBÉRATION</label><input id="reverb" type="range" min="0" max="70" value="12"></div>
+<div class="control"><label>DELAY — ÉCHO</label><input id="delay" type="range" min="0" max="50" value="0"></div>
 <div class="control"><label>COMPRESSION</label><input id="compression" type="range" min="0" max="80" value="20"></div>
-<div class="control"><label>VOLUME MASTER</label><input id="master" type="range" min="0" max="150" value="100"></div>
+<div class="control"><label>VOLUME MASTER</label><input id="master" type="range" min="0" max="120" value="85"></div>
 </div>
+<p class="small">Commence avec des réglages légers. Une réverbération ou une compression trop forte peut rendre la voix moins naturelle.</p>
 </section>
 
 <section class="panel">
-<h2>07 — CORRECTION VOCALE</h2>
-<p class="small">Le moteur Auto-Tune professionnel doit encore être intégré. Les réglages seuls ne réalisent pas une correction automatique de justesse.</p>
+<h2>07 — CORRECTION VOCALE AUTO-TUNE</h2>
+<p class="small">Le moteur de détection et de correction automatique de justesse n'est pas encore intégré. Ce module ne corrige donc pas encore la voix. Une véritable correction nécessitera un moteur audio dédié.</p>
 </section>
 
 <section class="panel">
-<h2>08 — ABONNEMENTS ET PAIEMENTS</h2>
-<p class="small">Les moyens prévus sont MTN Mobile Money, Orange Money, Visa et Mastercard. L'encaissement sera activé après connexion à un prestataire de paiement compatible avec les pays concernés.</p>
+<h2>08 — MASTERING ET EXPORTATION</h2>
+<button class="green" onclick="exportWav()">EXPORTER LE MIX WAV</button>
+<p class="small">L'exportation applique les volumes, le panoramique, l'égaliseur, la réverbération, le delay et la compression. Le fichier WAV sera téléchargé sur ton appareil.</p>
+</section>
+
+<section class="panel">
+<h2>09 — GESTION DU STUDIO</h2>
+<button onclick="newProject()">NOUVEAU PROJET</button>
+<button onclick="saveProject()">SAUVEGARDER</button>
+<p class="small">Conserve les fichiers de projet dans un endroit sûr. Le studio fonctionne localement dans ton navigateur.</p>
 </section>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
 const colors=["#e9362b","#d9a126","#237dc2","#13a8a7","#8056c9","#b64d9d"];
-let tracks=[],ctx=null,playing=false,recording=false,media=null,mic=null,raf=0,position=0,startedAt=0;
+let tracks=[],ctx=null,playing=false,recording=false,media=null,mic=null,raf=0;
+let position=0,startedAt=0,playSources=[];
 
 function status(s){$("status").textContent=s}
 function clock(s){
@@ -118,21 +132,17 @@ function audioContext(){
  return ctx;
 }
 function addTrack(name,file=null){
- const t={name,file,buffer:null,gain:1,mute:false,color:colors[tracks.length%colors.length]};
- tracks.push(t);
- render();
+ const t={name,file,buffer:null,gain:1,pan:0,mute:false,color:colors[tracks.length%colors.length],nodes:null};
+ tracks.push(t);render();
  if(file)loadAudio(t,file);
  return t;
 }
 async function loadAudio(t,file){
  try{
-  const c=audioContext();
-  const data=await file.arrayBuffer();
-  t.buffer=await c.decodeAudioData(data);
-  t.file=file;
-  render();
-  status(t.name+" chargé.");
- }catch(e){status("Fichier audio impossible à lire. Essaie WAV ou MP3.");}
+  const c=audioContext(),data=await file.arrayBuffer();
+  t.buffer=await c.decodeAudioData(data.slice(0));
+  t.file=file;render();status(t.name+" chargé.");
+ }catch(e){status("Fichier audio impossible à lire. Essaie un fichier WAV ou MP3.");}
 }
 function render(){
  const list=$("tracklist"),mix=$("mixer");
@@ -140,137 +150,142 @@ function render(){
  tracks.forEach((t,i)=>{
   const row=document.createElement("div");row.className="track";
   const info=document.createElement("div");info.className="info";
-  const name=document.createElement("b");name.textContent=t.name;
-  name.style.color=t.color;
-  const mute=document.createElement("button");
-  mute.textContent=t.mute?"SON":"MUET";
-  mute.onclick=()=>{t.mute=!t.mute;render()};
-  info.append(name,document.createElement("br"),mute);
+  const name=document.createElement("b");name.textContent=t.name;name.style.color=t.color;
+  const mute=document.createElement("button");mute.textContent=t.mute?"SON":"MUET";
+  mute.onclick=()=>{t.mute=!t.mute;applyTrackControls(t);render()};
+  const remove=document.createElement("button");remove.textContent="×";
+  remove.title="Supprimer cette piste";
+  remove.onclick=()=>{if(playing)pauseAll();tracks.splice(i,1);render()};
+  info.append(name,document.createElement("br"),mute,remove);
   const lane=document.createElement("div");lane.className="lane";
-  const clip=document.createElement("div");clip.className="clip";
-  clip.style.background=t.color;
+  const clip=document.createElement("div");clip.className="clip";clip.style.background=t.color;
   clip.textContent=t.buffer?"Audio chargé — "+t.buffer.duration.toFixed(1)+" secondes":"Piste vide";
   lane.append(clip);row.append(info,lane);list.append(row);
-  const label=document.createElement("div");label.className="small";
-  label.textContent=t.name+" — volume";
-  const vol=document.createElement("input");
-  vol.type="range";vol.min=0;vol.max=1.5;vol.step=.01;vol.value=t.gain;
-  vol.oninput=()=>t.gain=Number(vol.value);
-  mix.append(label,vol);
+
+  const wrap=document.createElement("div");
+  const title=document.createElement("span");title.textContent=t.name;
+  const vol=document.createElement("input");vol.type="range";vol.min=0;vol.max=1.5;vol.step=.01;vol.value=t.gain;
+  vol.oninput=()=>{t.gain=Number(vol.value);applyTrackControls(t)};
+  const pan=document.createElement("input");pan.type="range";pan.min=-1;pan.max=1;pan.step=.01;pan.value=t.pan;
+  pan.oninput=()=>{t.pan=Number(pan.value);applyTrackControls(t)};
+  const vlabel=document.createElement("span");vlabel.textContent="Volume";
+  const plabel=document.createElement("span");plabel.textContent="Panoramique";
+  wrap.className="mixer-row";wrap.append(title,vlabel,plabel,vol,pan);
+  mix.append(wrap);
  });
+}
+function applyTrackControls(t){
+ if(!t.nodes)return;
+ t.nodes.gain.gain.setTargetAtTime(t.mute?0:t.gain,ctx.currentTime,.015);
+ if(t.nodes.pan)t.nodes.pan.pan.setTargetAtTime(t.pan,ctx.currentTime,.015);
 }
 $("beatFile").onchange=e=>{
  const f=e.target.files[0];
- if(f){
-  tracks=tracks.filter(t=>t.name!=="Instrumental");
-  addTrack("Instrumental",f);
- }
+ if(f){if(playing)pauseAll();tracks=tracks.filter(t=>t.name!=="Instrumental");addTrack("Instrumental",f)}
  e.target.value="";
 };
 $("voiceFile").onchange=e=>{
- [...e.target.files].forEach(f=>addTrack(f.name,f));
- e.target.value="";
+ [...e.target.files].forEach(f=>addTrack(f.name,f));e.target.value="";
 };
-
 function settings(){
- return {
-  low:+$("low").value,mid:+$("mid").value,high:+$("high").value,
-  reverb:+$("reverb").value/100,delay:+$("delay").value/100,
-  compression:+$("compression").value,master:+$("master").value/100
- };
+ return {low:+$("low").value,mid:+$("mid").value,high:+$("high").value,
+ reverb:+$("reverb").value/100,delay:+$("delay").value/100,
+ compression:+$("compression").value,master:+$("master").value/100};
 }
 function createImpulse(c){
- const length=c.sampleRate*2;
- const b=c.createBuffer(2,length,c.sampleRate);
+ const length=c.sampleRate*2,b=c.createBuffer(2,length,c.sampleRate);
  for(let ch=0;ch<2;ch++){
   const d=b.getChannelData(ch);
   for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,3);
  }
  return b;
 }
-function connectEffects(c,input,output,s){
+function buildEffects(c,output,s){
+ const input=c.createGain();
  const low=c.createBiquadFilter();low.type="lowshelf";low.frequency.value=250;low.gain.value=s.low;
  const mid=c.createBiquadFilter();mid.type="peaking";mid.frequency.value=1000;mid.Q.value=1;mid.gain.value=s.mid;
  const high=c.createBiquadFilter();high.type="highshelf";high.frequency.value=5000;high.gain.value=s.high;
- const comp=c.createDynamicsCompressor();
- comp.threshold.value=-24;comp.ratio.value=1+s.compression/10;
+ const comp=c.createDynamicsCompressor();comp.threshold.value=-24;comp.ratio.value=1+s.compression/10;
  const master=c.createGain();master.gain.value=s.master;
  input.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(master);
  if(s.reverb>0){
   const conv=c.createConvolver(),wet=c.createGain();
-  conv.buffer=createImpulse(c);wet.gain.value=s.reverb;
+  conv.buffer=createImpulse(c);wet.gain.value=s.reverb*.35;
   high.connect(conv);conv.connect(wet);wet.connect(master);
  }
  if(s.delay>0){
-  const delay=c.createDelay(1),wet=c.createGain();
-  delay.delayTime.value=.25;wet.gain.value=s.delay;
+  const delay=c.createDelay(1),wet=c.createGain(),feedback=c.createGain();
+  delay.delayTime.value=.24;wet.gain.value=s.delay*.35;feedback.gain.value=.18;
   high.connect(delay);delay.connect(wet);wet.connect(master);
+  delay.connect(feedback);feedback.connect(delay);
  }
  master.connect(output);
+ return {input,master};
+}
+function stopSources(){
+ playSources.forEach(src=>{try{src.stop()}catch(e){}});
+ playSources=[];tracks.forEach(t=>t.nodes=null);
 }
 async function playAll(){
  const c=audioContext();await c.resume();
  const valid=tracks.filter(t=>t.buffer);
  if(!valid.length){status("Importe un fichier audio avant la lecture.");return}
+ if(playing)pauseAll();
  stopSources();
- const input=c.createGain();
- connectEffects(c,input,c.destination,settings());
- const start=c.currentTime+.08;
+ const fx=buildEffects(c,c.destination,settings());
+ const start=c.currentTime+.06;
  valid.forEach(t=>{
-  const src=c.createBufferSource(),gain=c.createGain();
-  src.buffer=t.buffer;gain.gain.value=t.mute?0:t.gain;
-  src.connect(gain);gain.connect(input);
-  if(position<t.buffer.duration)src.start(start,position);
-  t.source=src;
+  if(position>=t.buffer.duration)return;
+  const src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();
+  src.buffer=t.buffer;gain.gain.value=t.mute?0:t.gain;pan.pan.value=t.pan;
+  src.connect(gain);gain.connect(pan);pan.connect(fx.input);
+  src.start(start,position);playSources.push(src);t.nodes={gain,pan};
  });
- startedAt=start-position;playing=true;animate();
- status("Lecture en cours.");
-}
-function stopSources(){
- tracks.forEach(t=>{
-  if(t.source){try{t.source.stop()}catch(e){}t.source=null}
- });
+ startedAt=start-position;playing=true;animate();status("Lecture en cours.");
 }
 function pauseAll(){
- if(playing)position=Math.max(0,ctx.currentTime-startedAt);
- playing=false;cancelAnimationFrame(raf);stopSources();
+ if(playing&&ctx)position=Math.max(0,ctx.currentTime-startedAt);
+ playing=false;cancelAnimationFrame(raf);stopSources();updateTime();
 }
 function stopAll(){pauseAll();position=0;updateTime();status("Lecture arrêtée.")}
 function updateTime(){$("time").textContent=clock(position)}
 function animate(){
  if(!playing)return;
  position=Math.max(0,ctx.currentTime-startedAt);
- updateTime();
- raf=requestAnimationFrame(animate);
+ const end=Math.max(0,...tracks.filter(t=>t.buffer).map(t=>t.buffer.duration));
+ if(position>=end){position=end;playing=false;stopSources();updateTime();status("Lecture terminée.");return}
+ updateTime();raf=requestAnimationFrame(animate);
 }
 async function startRecord(){
  if(recording)return;
  const beat=tracks.find(t=>t.name==="Instrumental"&&t.buffer);
  if(!beat){status("Importe d'abord ton instrumental.");return}
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-  status("Microphone indisponible. Utilise Chrome en HTTPS.");return;
+  status("Microphone indisponible. Ouvre le studio dans Chrome avec une connexion HTTPS.");return;
  }
  try{
   const c=audioContext();await c.resume();
-  mic=await navigator.mediaDevices.getUserMedia({audio:true});
+  mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   const chunks=[];
-  const opts=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?{mimeType:"audio/webm;codecs=opus"}:{};
-  media=new MediaRecorder(mic,opts);
-  media.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const mime=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":
+    (MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":"");
+  media=new MediaRecorder(mic,mime?{mimeType:mime}:{});
+  media.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   media.onstop=async()=>{
    const blob=new Blob(chunks,{type:media.mimeType||"audio/webm"});
-   addTrack("Voix enregistrée",blob);
-   mic.getTracks().forEach(x=>x.stop());mic=null;
+   const ext=blob.type.includes("mp4")?"m4a":"webm";
+   const file=new File([blob],"Voix_enregistree."+ext,{type:blob.type});
+   mic?.getTracks().forEach(x=>x.stop());mic=null;
    recording=false;$("record").disabled=false;$("stopRecord").disabled=true;
+   addTrack("Voix enregistrée",file);
    status("Enregistrement terminé. La voix est ajoutée comme nouvelle piste.");
   };
-  position=0;media.start(200);recording=true;
+  position=0;await playAll();
+  media.start(200);recording=true;
   $("record").disabled=true;$("stopRecord").disabled=false;
-  await playAll();
   status("Enregistrement en cours. Chante avec tes écouteurs.");
  }catch(e){
-  if(mic)mic.getTracks().forEach(x=>x.stop());
-  mic=null;recording=false;
+  if(mic)mic.getTracks().forEach(x=>x.stop());mic=null;recording=false;
   $("record").disabled=false;$("stopRecord").disabled=true;
   status("Erreur microphone : "+e.message);
  }
@@ -280,62 +295,58 @@ function finishRecord(){
  if(media&&media.state!=="inactive")media.stop();
  pauseAll();
 }
-
 function blobToData(blob){
  return new Promise((resolve,reject)=>{
-  const r=new FileReader();
-  r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);
+  const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);
  });
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
 async function saveProject(){
  try{
   const saved=[];
   for(const t of tracks){
-   let data=null;
-   if(t.file)data=await blobToData(t.file);
-   saved.push({name:t.name,gain:t.gain,mute:t.mute,color:t.color,data});
+   let data=null;if(t.file)data=await blobToData(t.file);
+   saved.push({name:t.name,gain:t.gain,pan:t.pan,mute:t.mute,color:t.color,data});
   }
-  const project={version:1,name:$("project").value,tracks:saved,settings:settings()};
+  const project={version:2,name:$("project").value,tracks:saved,settings:settings()};
   const blob=new Blob([JSON.stringify(project)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=($("project").value||"projet").replace(/[^\w-]+/g,"_")+".json";
-  a.click();URL.revokeObjectURL(url);
-  status("Fichier de projet téléchargé. Conserve-le précieusement.");
- }catch(e){status("Erreur pendant la sauvegarde : "+e.message);}
+  downloadBlob(blob,($("project").value||"projet").replace(/[^\w-]+/g,"_")+".json");
+  status("Projet sauvegardé. Conserve le fichier JSON.");
+ }catch(e){status("Erreur pendant la sauvegarde : "+e.message)}
 }
 $("loadProject").onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
-  const p=JSON.parse(await file.text());
-  tracks=[];
-  $("project").value=p.name||"Projet importé";
+  if(playing)pauseAll();tracks=[];
+  const p=JSON.parse(await file.text());$("project").value=p.name||"Projet importé";
   for(const t of p.tracks||[]){
-   const f=t.data?await (await fetch(t.data)).blob():null;
-   const item=addTrack(t.name,f);
-   item.gain=t.gain??1;item.mute=!!t.mute;item.color=t.color||item.color;
+   let f=null;if(t.data){const r=await fetch(t.data);const b=await r.blob();f=new File([b],t.name||"audio",{type:b.type})}
+   const item=addTrack(t.name||"Piste",f);
+   item.gain=t.gain??1;item.pan=t.pan??0;item.mute=!!t.mute;item.color=t.color||item.color;
   }
   if(p.settings){
    for(const k of ["low","mid","high","reverb","delay","compression","master"])
-    if(p.settings[k]!==undefined)$(k).value=k==="reverb"||k==="delay"?p.settings[k]*100:p.settings[k];
+    if(p.settings[k]!==undefined)$(k).value=(k==="reverb"||k==="delay")?p.settings[k]*100:p.settings[k];
   }
-  render();status("Projet chargé.");
- }catch(err){status("Impossible de charger ce projet.");}
+  render();status("Projet chargé. Attends que les pistes audio finissent de se charger.");
+ }catch(err){status("Impossible de charger ce projet. Vérifie que le fichier JSON est complet.")}
  e.target.value="";
 };
 function writeWav(buffer){
- const channels=buffer.numberOfChannels,length=buffer.length;
- const bytes=44+length*channels*2;
+ const channels=buffer.numberOfChannels,length=buffer.length,bytes=44+length*channels*2;
  const ab=new ArrayBuffer(bytes),v=new DataView(ab);
  const write=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
- write(0,"RIFF");v.setUint32(4,bytes-8,true);write(8,"WAVE");
- write(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);
- v.setUint16(22,channels,true);v.setUint32(24,buffer.sampleRate,true);
- v.setUint32(28,buffer.sampleRate*channels*2,true);
- v.setUint16(32,channels*2,true);v.setUint16(34,16,true);
- write(36,"data");v.setUint32(40,bytes-44,true);
+ write(0,"RIFF");v.setUint32(4,bytes-8,true);write(8,"WAVE");write(12,"fmt ");
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);
+ v.setUint32(24,buffer.sampleRate,true);v.setUint32(28,buffer.sampleRate*channels*2,true);
+ v.setUint16(32,channels*2,true);v.setUint16(34,16,true);write(36,"data");v.setUint32(40,bytes-44,true);
  let offset=44;
  for(let i=0;i<length;i++)for(let ch=0;ch<channels;ch++){
-  let x=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));
+  const x=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));
   v.setInt16(offset,x<0?x*32768:x*32767,true);offset+=2;
  }
  return new Blob([ab],{type:"audio/wav"});
@@ -345,29 +356,30 @@ async function exportWav(){
  if(!valid.length){status("Aucune piste audio à exporter.");return}
  status("Préparation du mix WAV...");
  try{
-  const rate=44100;
-  const duration=Math.max(...valid.map(t=>t.buffer.duration));
-  const length=Math.ceil(duration*rate);
-  const off=new OfflineAudioContext(2,length,rate);
-  const input=off.createGain();
+  const rate=44100,duration=Math.max(...valid.map(t=>t.buffer.duration));
+  const off=new OfflineAudioContext(2,Math.ceil(duration*rate),rate);
+  const fx=buildEffects(off,off.destination,settings());
   valid.forEach(t=>{
-   const src=off.createBufferSource(),gain=off.createGain();
-   src.buffer=t.buffer;gain.gain.value=t.mute?0:t.gain;
-   src.connect(gain);gain.connect(input);src.start(0);
+   const src=off.createBufferSource(),gain=off.createGain(),pan=off.createStereoPanner();
+   src.buffer=t.buffer;gain.gain.value=t.mute?0:t.gain;pan.pan.value=t.pan;
+   src.connect(gain);gain.connect(pan);pan.connect(fx.input);src.start(0);
   });
-  connectEffects(off,input,off.destination,settings());
   const result=await off.startRendering();
-  const blob=writeWav(result),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=($("project").value||"mix").replace(/[^\w-]+/g,"_")+".wav";
-  a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  downloadBlob(writeWav(result),($("project").value||"mix").replace(/[^\w-]+/g,"_")+".wav");
   status("Export WAV terminé.");
- }catch(e){status("Erreur export WAV : "+e.message);}
+ }catch(e){status("Erreur export WAV : "+e.message)}
+}
+function newProject(){
+ if(playing)pauseAll();
+ if(recording)finishRecord();
+ tracks=[];position=0;$("project").value="Nouveau morceau";
+ render();updateTime();status("Nouveau projet prêt.");
 }
 tracks=[
- {name:"Instrumental",file:null,buffer:null,gain:1,mute:false,color:colors[0]},
- {name:"Voix principale",file:null,buffer:null,gain:1,mute:false,color:colors[1]},
- {name:"Deuxième prise",file:null,buffer:null,gain:1,mute:false,color:colors[2]},
- {name:"Chœurs",file:null,buffer:null,gain:1,mute:false,color:colors[3]}
+ {name:"Instrumental",file:null,buffer:null,gain:1,pan:0,mute:false,color:colors[0],nodes:null},
+ {name:"Voix principale",file:null,buffer:null,gain:1,pan:0,mute:false,color:colors[1],nodes:null},
+ {name:"Deuxième prise",file:null,buffer:null,gain:1,pan:0,mute:false,color:colors[2],nodes:null},
+ {name:"Chœurs",file:null,buffer:null,gain:1,pan:0,mute:false,color:colors[3],nodes:null}
 ];
 render();updateTime();
 </script>
